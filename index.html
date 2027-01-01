@@ -1,0 +1,3680 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>맞팔체크</title>
+<meta name="description" content="로그인 없이 인스타 공식 내보내기 파일만으로 맞팔 안 한 사람·맞팔 해지·새 팔로워를 찾아 주는 안전 언팔 트래커">
+<meta name="theme-color" content="#F5F2FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15121F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAwFBMVEX8/P319Prt6/fm4vPa1O3Mw+XAtt+8ruCxpNStndmolNifkcegi9aehdiXh8iWgs+ife2Zftmfeuucd+iZdeeXdOaQfcmMeMySdOCHdMOTceSOb9yLat+EcMWAacWBZNKAYNh8XNt2XMh1V9JzU9hvTtdsT8lrStVpSdNoSNNoR9JnR9FnSM9mRs9mRc9lRsZiQ8RgQ7peQMFdQLRbP6pYPadVOqBTOZdRN5ZRNZZPNo9ONItNM4hLMoVKMoRIMIByPR0DAAACWUlEQVR42nWT6XKbMBRGL4hNCLCVBUV2EDbxghcW28QQp0nf/616JTudziT9fjFzjj6twG+dz49f75fL0J/Pr113Oh0ObdvU1Q5Two/C0QhVtdv+V2iaqqp325ug+fu3GXD8dmOEjw9dMPT9zUABCxAb4fPzyi/9W98pmUqpVijs9+UGU65BYzPBULAgTAKHJZFYtXVdl+UaA5ri+EvPvIDRwAUSipTneRwuNV/CFQ994LHAAQALrGA0IhaQ/VIHLjr9kPjMBbBdbAh8T+C33y5uwjD0b12guZcq5mYZpS7YQOuFDujdYQELLAhkkqRKCuWBlSSj8irozfcdSxzwJEMhTZUPVpgpMUM8n8MZD+esGLPsJEkY8gw5S13Op4hReMWcsyQAV6Ye+BlymxWeE3L+chW6rnuVMsAZUmpZvuZK+ISiMNMC8lN3ExSzLQt5zD2bxvF8hoETBu+AWW4mZMFszePYJTTk82cM6Ns9FVISkqpMFEmi4iimxIkonxnhYCIK3/JQEAp5FLm2F9H8+Uto25NSmeOLXAgexTFyJ6RhPtGBFtMcsUKKKOSRE8bUtUkQ+uL5r9A0zbGYFiPqu4S4DrEdGrvRtWACSJtqX6GRc+oQhxDHx0X4+dPk8fHx4QFq/Tp3m/2xeJrm0iN0lGJVqKYG39+D+T225Xp/XAnOBY1iXF9WIEeKgR0+380G39ayOayUUIILVeTTieZ3GNgajHyxeFmZFDNc/xe/A/O2kS/N7evjN9tDAel4PEahLK8F5vr18U6+CsY3Yf2jcOVjKMt/hdk34Q/ak3sy7YU/XAAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root {
+  /* 에이스팀 기본 브랜드 팔레트 — 04. Lavender 6색 */
+  --lav-1: #4B2E83;  /* 04.1 Deep Lavender */
+  --lav-2: #6C44D9;  /* 04.2 Lavender      */
+  --lav-3: #9671F6;  /* 04.3 Mid Lavender  */
+  --lav-4: #BCA6FF;  /* 04.4 Soft Lavender */
+  --lav-5: #DDD0FF;  /* 04.5 Pale Lavender */
+  --lav-6: #F5F2FF;  /* 04.6 Tint Lavender */
+
+  --bg: var(--lav-6);
+  --card: #FFFFFF;
+  --fill: var(--lav-6);
+  --ink: #1D1430;
+  --ink-2: #4C4560;
+  --ink-3: #6B6484;
+  --line: #E4DCF8;
+  --line-strong: #C3B4EA;
+  --accent: var(--lav-2);        /* solid primary fill — white text on it */
+  --accent-deep: var(--lav-1);   /* titles, active chips, deep accent */
+  --accent-mid: var(--lav-3);    /* focus ring / secondary accent */
+  --accent-soft: var(--lav-6);   /* callout / subtle highlight fill */
+  --accent-pale: var(--lav-5);   /* chip backgrounds, progress track */
+  --accent-line: var(--lav-4);   /* chip borders, divider accents */
+  --accent-ring: var(--lav-2);   /* strong callout border */
+  --accent-ink: var(--lav-1);    /* accent text on soft / pale fill */
+  --on-accent: #FFFFFF;
+  --on-deep: #FFFFFF;
+  --surface: var(--card);       /* v1.4: chip/badge surface that sits on a tinted row (never --lav-4 direct) */
+  --accent-alt: var(--lav-4);   /* v1.4: secondary bar / series colour (semantic alias) */
+  --ok: #15803D;
+  --danger: #B91C1C;
+  --danger-soft: #FDE8E8;
+  /* v1.4 경량화: 큰 블러 섀도 제거 — 8px 이하 한 겹만 */
+  --shadow: 0 2px 8px rgb(40 20 90 / .18);
+  --shadow-sm: 0 1px 2px rgb(75 46 131 / .06);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15121F;
+    --card: #1E192B;
+    --fill: #282140;
+    --ink: #F7F5FF;
+    --ink-2: #C7BFDF;
+    --ink-3: #948CB0;
+    --line: #322A4A;
+    --line-strong: #4A3F6B;
+    --accent: var(--lav-2);
+    --accent-deep: var(--lav-4);       /* titles / accent text in dark */
+    --accent-mid: var(--lav-3);
+    --accent-soft: rgb(108 68 217 / .24);
+    --accent-pale: rgb(188 166 255 / .16);
+    --accent-line: rgb(188 166 255 / .42);
+    --accent-ring: var(--lav-3);
+    --accent-ink: var(--lav-4);
+    --on-accent: #FFFFFF;
+    --on-deep: #15121F;
+    --ok: #4ADE80;
+    --danger: #F87171;
+    --danger-soft: rgb(248 113 113 / .16);
+    --shadow: 0 2px 8px rgb(0 0 0 / .5);
+    --shadow-sm: none;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans", Roboto, "Helvetica Neue", Arial, "Liberation Sans", "DejaVu Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 100dvh;
+}
+body.modal-open { overflow: hidden; }
+button, input, select, textarea { font-family: inherit; color: inherit; font-size: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+svg { flex: none; }
+
+.wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Hero ---------- */
+.hero { display: flex; flex-direction: column; gap: 10px; padding: 2px 2px 0; }
+.hero-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.logo {
+  width: 36px; height: 36px; flex: none;
+  border-radius: 11px;
+  background: var(--accent-pale);
+  color: var(--accent-deep);
+  display: grid; place-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1.5px var(--accent-line);
+}
+.logo img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: inherit; }
+.brand-txt { min-width: 0; }
+.brand h1 { font-size: 23px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--accent-deep); }
+.tagline { margin-top: 3px; font-size: 13px; color: var(--ink-2); line-height: 1.4; overflow-wrap: anywhere; }
+.guide-btn {
+  flex: none; min-height: 44px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink);
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+}
+.guide-btn:active { background: var(--fill); }
+.trust {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 11px; border-radius: 999px;
+  background: var(--accent-pale); color: var(--accent-deep);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  font-size: 12px; font-weight: 800; line-height: 1;
+}
+.trust svg { color: var(--accent-deep); }
+
+/* ---------- Account switcher ---------- */
+.acctbar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.acct-scroll {
+  flex: 1; min-width: 0;
+  display: flex; gap: 8px;
+  overflow-x: auto; scrollbar-width: none;
+  padding: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+.acct-scroll::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; min-height: 44px; padding: 0 16px;
+  border-radius: 999px; border: 1px solid var(--accent-line);
+  background: var(--card); color: var(--ink-2);
+  font-size: 14px; font-weight: 700; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.chip.active { background: var(--accent-deep); color: var(--on-deep); border-color: var(--accent-deep); }
+.chip.add { border-style: dashed; border-color: var(--accent-line); color: var(--ink-2); background: transparent; }
+.chip:active { transform: translateY(1px); }
+.chip-demo {
+  font-size: 10.5px; font-weight: 800; letter-spacing: -.01em;
+  background: var(--accent); color: var(--on-accent);
+  border-radius: 6px; padding: 2px 5px;
+}
+.gear {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  display: grid; place-items: center;
+}
+.gear:active { background: var(--fill); }
+
+/* ---------- Panels ---------- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Home card (first screen) & record card ---------- */
+.linkbtn {
+  border: 0; background: transparent; color: var(--ink-2);
+  min-height: 44px; padding: 0 6px; font-size: 13px; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong);
+  white-space: nowrap; flex: none;
+}
+.linkbtn:active { color: var(--ink); }
+
+#snapPanel.dragging { outline: 2px dashed var(--accent-mid); outline-offset: 3px; }
+
+.hero-empty { display: flex; flex-direction: column; gap: 6px; }
+.hero-empty h2 { font-size: 21px; font-weight: 800; letter-spacing: -.035em; line-height: 1.34; color: var(--accent-deep); }
+.hero-empty p { font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
+
+.steps3 { display: flex; align-items: stretch; gap: 2px; margin: 12px 0 2px; }
+.step3 {
+  flex: 1; min-width: 0; min-height: 92px;
+  border: 1px solid var(--accent-pale); border-radius: 14px;
+  background: var(--fill); color: var(--ink);
+  padding: 10px 4px 9px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+}
+.step3 i {
+  font-style: normal; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent-deep); color: var(--on-deep);
+  font-size: 12.5px; font-weight: 800;
+  display: grid; place-items: center; margin-bottom: 2px;
+}
+.step3.first i { background: var(--accent); color: var(--on-accent); }
+.step3 b { font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.step3 span { font-size: 10.5px; color: var(--ink-2); line-height: 1.3; }
+.step3 .step-go { color: var(--accent-deep); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--accent-mid); }
+.step3.tap { cursor: pointer; }
+.step3.tap:active { background: var(--accent-pale); }
+.step3.tap:focus-visible { outline: 2px solid var(--accent-mid); outline-offset: 2px; }
+.step3-arrow { align-self: center; flex: none; width: 10px; text-align: center; color: var(--ink-3); font-size: 16px; font-weight: 800; }
+
+.cta { margin-top: 10px; }
+.zipwarn {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 8px; padding: 11px 12px;
+  border-radius: 14px; border: 2px solid var(--accent-ring);
+  background: var(--accent-soft); color: var(--accent-deep);
+  font-size: 13px; font-weight: 700; line-height: 1.45; text-align: left;
+}
+.zipwarn b { font-weight: 800; }
+.zipwarn .zi {
+  flex: none; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 900;
+  display: grid; place-items: center;
+}
+.demo-link { align-self: center; font-weight: 700; font-size: 13px; }
+
+.record-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.record-title { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; }
+.record-title b { font-weight: 800; }
+.record-sub { margin-top: 2px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.kpi {
+  min-width: 0; min-height: 88px;
+  border: 1px solid var(--line); border-radius: 16px;
+  background: var(--fill); color: var(--ink);
+  padding: 11px 13px 10px; text-align: left;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.kpi .k-label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.kpi b { font-size: 30px; font-weight: 800; letter-spacing: -.04em; line-height: 1.15; color: var(--accent-deep); }
+.kpi em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+.kpi.active { border-color: var(--accent); background: var(--accent-pale); box-shadow: inset 0 0 0 1px var(--accent); }
+.kpi.active .k-label, .kpi.active em { color: var(--ink); }
+.kpi:active { transform: translateY(1px); }
+.kpi:focus-visible { outline: 2px solid var(--accent-mid); outline-offset: 2px; }
+@media (min-width: 560px) {
+  .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.nextbtn { margin-top: 10px; border-style: dashed; border-color: var(--line-strong); color: var(--ink); font-size: 14.5px; gap: 6px; }
+
+.btn {
+  min-height: 44px; padding: 0 16px;
+  border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink);
+  font-size: 14px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  text-decoration: none;
+}
+.btn.sm { min-height: 44px; padding: 0 14px; font-size: 13.5px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:active { background: var(--accent); filter: brightness(.9); }
+.btn.ghost { background: transparent; }
+.btn.danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+.btn.big { width: 100%; min-height: 54px; font-size: 16px; border-radius: 14px; }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, .chip:focus-visible, .tab:focus-visible, .rbtn:focus-visible, .tbtn:focus-visible, .guide-btn:focus-visible, .gear:focus-visible, .linkbtn:focus-visible, .morebtn:focus-visible {
+  outline: 2px solid var(--accent-mid); outline-offset: 2px;
+}
+
+.staged {
+  margin-top: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 12px;
+  padding: 4px 4px 4px 12px;
+  font-size: 12.5px; line-height: 1.45; color: var(--ink);
+}
+.staged b { font-weight: 800; }
+.staged .linkbtn { color: var(--ink); text-decoration: none; }
+
+/* ---------- Results ---------- */
+.results { padding-top: 14px; }
+.tabs {
+  display: flex; gap: 8px;
+  overflow-x: auto; scrollbar-width: none;
+  min-width: 0;
+  margin: 0 -4px; padding: 2px 4px 2px;
+  -webkit-overflow-scrolling: touch;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; min-height: 44px; padding: 0 14px;
+  border-radius: 999px; border: 0;
+  background: var(--fill); color: var(--ink-2);
+  font-size: 14px; font-weight: 700; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.tab.active { background: var(--accent); color: var(--on-accent); }
+.tab .cnt {
+  font-size: 12px; font-weight: 800;
+  min-width: 22px; text-align: center;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--card); color: var(--ink);
+}
+.tab.active .cnt { background: var(--on-accent); color: var(--accent); }
+
+/* ---------- v1.3: 선팔 경과기간 필터 (맞팔 안 함 탭 전용 · 1줄, 화면이 좁으면 가로 스크롤) ---------- */
+.periodbar { margin-top: 8px; min-width: 0; }
+.period-scroll {
+  display: flex; align-items: center; gap: 4px;
+  overflow-x: auto; scrollbar-width: none;
+  margin: 0 -2px; padding: 2px 2px;
+  min-width: 0; -webkit-overflow-scrolling: touch;
+}
+.period-scroll::-webkit-scrollbar { display: none; }
+.pchip {
+  flex: 1 0 auto; min-width: 0; min-height: 44px; padding: 0 4px;
+  border-radius: 999px; border: 1px solid var(--accent-line);
+  background: var(--card); color: var(--ink-2);
+  font-size: 12.5px; font-weight: 800; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+}
+.pchip .pcnt {
+  font-size: 10.5px; font-weight: 800; line-height: 1.35;
+  text-align: center; padding: 1px 5px; border-radius: 999px;
+  background: var(--accent-pale); color: var(--accent-ink);
+}
+.pchip.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.pchip.active .pcnt { background: var(--on-accent); color: var(--accent); }
+.pchip:active { transform: translateY(1px); }
+.pchip:focus-visible { outline: 2px solid var(--accent-mid); outline-offset: 2px; }
+.periodnote { margin: 6px 2px 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-3); }
+.periodhint { margin: 4px 2px 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-3); }
+
+.toolbar { display: flex; align-items: center; gap: 8px; margin-top: 12px; min-width: 0; }
+.search { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; }
+.search svg { position: absolute; left: 12px; color: var(--ink-3); pointer-events: none; }
+.search input {
+  width: 100%; height: 44px;
+  border-radius: 12px; border: 1px solid var(--line);
+  background: var(--fill); color: var(--ink);
+  padding: 0 12px 0 36px; font-size: 14px; outline: none;
+  -webkit-appearance: none; appearance: none;
+}
+.search input::placeholder { color: var(--ink-3); }
+.search input:focus { border-color: var(--accent-mid); box-shadow: 0 0 0 3px var(--accent-pale); }
+.tbtn {
+  flex: none; min-height: 44px; padding: 0 11px;
+  border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink);
+  font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.tbtn:active { background: var(--fill); }
+
+.notice {
+  margin-top: 12px;
+  padding: 10px 12px; border-radius: 12px;
+  background: var(--fill); color: var(--ink-2);
+  font-size: 12.5px; line-height: 1.55;
+}
+.notice b { color: var(--ink); font-weight: 800; }
+.notice.warn { background: var(--accent-pale); color: var(--ink); }
+
+.list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; }
+.countline { font-size: 12px; font-weight: 700; color: var(--ink-2); padding: 8px 2px 4px; }
+.row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 2px; min-width: 0;
+  border-bottom: 1px solid var(--line);
+  contain: layout style; /* v1.4 경량화: 행 하나의 레이아웃이 목록 전체로 번지지 않게 */
+}
+.row:last-child { border-bottom: 0; }
+/* v1.4 경량화: 60명 넘는 긴 목록은 화면 밖 행을 건너뛰고 그린다(높이는 근사값으로 유지) */
+.list.long .row { content-visibility: auto; contain-intrinsic-size: auto 76px; }
+/* v1.3: copied rows sink to the bottom and are toned down a little (opacity .78).
+   Text tokens inside a copied row are strengthened so every label keeps WCAG AA+ after the fade. */
+.row.copied { opacity: .78; }
+.row.copied .ava, .row.copied .dnum { color: var(--ink); }
+.row.copied .tag { color: var(--ink); }
+/* v1.4: 여기서 시작함 행 — 좌측 강조 바 + 은은한 배경, 외곽선은 얇은 반투명 보더로 절제.
+   배지·날짜·D+N은 전체 폭 메타 줄로 내려 2줄로 슬림하게(80–95px) — 흰 글자 배지(.tag.start)는
+   opacity 페이드 없이 항상 선명하게 --accent 위에 둔다. */
+.row.start-here {
+  display: block;
+  opacity: 1; border-radius: 12px; background: var(--accent-pale); border: 0;
+  box-shadow: inset 4px 0 0 var(--accent), inset 0 0 0 1px var(--accent-line);
+  margin: 4px 0 6px; padding: 4px 10px 5px 12px;
+}
+.row.start-here .rowtop { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tag.start { background: var(--accent); color: var(--on-accent); font-weight: 800; }
+/* v1.4: .row.copied .tag(0,3,0)보다 한 단계 높게 — 시작 핀은 항상 선명한 흰 글자 on --accent */
+.row.copied .tag.start { color: var(--on-accent); }
+.row.start-here .meta { margin-top: 3px; gap: 3px 4px; font-size: 11px; }
+.row.start-here .tag, .row.start-here .dnum { padding: 1px 5px; }
+.tag.copied { background: var(--accent-pale); color: var(--ink); }
+/* v1.4: 시작 행 배경(--accent-pale)에 묻히지 않도록 배지에 별도 대비 표면 + 미세 테두리 */
+.row.start-here .tag.copied,
+.row.start-here .dnum { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.alldone { list-style: none; margin: 4px 0 10px; padding: 10px 12px 10px 14px; border-radius: 12px; background: var(--accent-pale); box-shadow: inset 4px 0 0 var(--accent), inset 0 0 0 1px var(--accent-line); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.45; }
+/* v1.4: 진행률 카운터(왼쪽) + 복사 표시 초기화(오른쪽 · 44px 터치) */
+.copiedbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 2px 0; }
+.copiedbar .copiedprog { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.4; min-width: 0; }
+.copiedbar .linkbtn { min-height: 44px; font-size: 12.5px; color: var(--ink-2); }
+.ava {
+  width: 38px; height: 38px; flex: none;
+  border-radius: 50%; background: var(--accent-pale);
+  display: grid; place-items: center;
+  font-size: 15px; font-weight: 800; color: var(--accent-ink);
+  text-transform: uppercase;
+}
+.who { flex: 1; min-width: 0; }
+/* v1.1: long handles (faber.ai.studio, really.long.studio.name) wrap at dots/underscores
+   (<wbr>) instead of clipping — no nowrap, no ellipsis. */
+.uname { font-size: 14.5px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; overflow-wrap: anywhere; word-break: break-word; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; margin-top: 3px; font-size: 11.5px; color: var(--ink-2); line-height: 1.35; min-width: 0; }
+.tag {
+  display: inline-block; font-weight: 700; font-size: 11.5px;
+  padding: 1px 7px; border-radius: 999px;
+  background: var(--fill); color: var(--ink-2);
+  white-space: nowrap;
+}
+.tag.red { background: var(--danger-soft); color: var(--danger); }
+.tag.primary { background: var(--accent-pale); color: var(--accent-ink); }
+.when { white-space: nowrap; } /* v1.4: 2026.12.27 — 날짜가 중간에서 쪼개지지 않음 */
+/* v1.3: 선팔 경과일 배지 (D+32 / 32d) — pill, never wraps or clips */
+.dnum {
+  display: inline-block; font-size: 11px; font-weight: 800; line-height: 1.3;
+  padding: 1px 7px; border-radius: 999px;
+  background: var(--accent-pale); color: var(--accent-ink);
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.blankbtn { margin-top: 10px; min-height: 44px; padding: 0 18px; }
+.ract { display: flex; align-items: center; gap: 6px; flex: none; }
+.rbtn {
+  min-width: 44px; min-height: 44px; padding: 0 9px;
+  border-radius: 11px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink);
+  font-size: 12.5px; font-weight: 800; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  text-decoration: none;
+}
+.rbtn.link { color: var(--accent-deep); border-color: var(--accent-line); }
+.rbtn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.rbtn:active { background: var(--fill); }
+.rbtn.primary:active { background: var(--accent); border-color: var(--accent); filter: brightness(.9); }
+.blank {
+  display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center;
+  padding: 30px 12px 26px;
+}
+.blank b { font-size: 15px; font-weight: 800; }
+.blank span { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.morebtn {
+  width: 100%; min-height: 46px; margin-top: 8px;
+  border-radius: 12px; border: 1px dashed var(--line-strong);
+  background: transparent; color: var(--ink-2); font-size: 13.5px; font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.foot { text-align: center; font-size: 11.5px; line-height: 1.65; color: var(--ink-3); padding: 4px 8px 0; }
+.foot p + p { margin-top: 4px; }
+.foot .linkbtn { font-size: 12px; min-height: 44px; color: var(--ink-2); }
+
+/* ---------- Modal / sheet ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgb(21 18 31 / .58); /* v1.4: 단순 반투명 단색 스크림(블러 0) */
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 0;
+}
+.sheet {
+  width: 100%; max-width: 620px; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--card); color: var(--ink);
+  border-radius: 22px 22px 0 0;
+  padding: 6px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow);
+  animation: sheetUp .2s ease-out;
+  outline: none; /* 대화상자 자체가 포커스 받을 때만 보이는 기본 링 유지 */
+}
+.sheet:focus-visible { outline: 2px solid var(--accent-mid); outline-offset: -2px; }
+@keyframes sheetUp { from { transform: translateY(18px); opacity: .5; } to { transform: none; opacity: 1; } }
+/* v1.4 경량화: transform·opacity만. (모션 줄이기 규칙은 캐스케이드에서 이기도록 스타일 맨 끝에 둔다) */
+@media (min-width: 640px) {
+  .modal { align-items: center; padding: 24px; }
+  .sheet { border-radius: 24px; padding-bottom: 22px; }
+}
+.sheet-handle { width: 40px; height: 4px; border-radius: 99px; background: var(--line-strong); margin: 4px auto 10px; }
+.sheet h3 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--accent-deep); }
+.sheet h3 small { font-weight: 600; font-size: 13px; color: var(--ink-2); margin-left: 4px; }
+.sheet > p { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); margin: 6px 0 2px; }
+.sheet .btn.big + .btn.big { margin-top: 8px; }
+.sheet .btn.big { margin-top: 12px; }
+.sheet-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.sheet-btns .btn.big { margin-top: 0; }
+
+.gprog { margin-top: 12px; background: var(--fill); border-radius: 14px; padding: 8px 12px 10px; }
+.gprog-txt { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.gprog-txt b { font-size: 13.5px; font-weight: 800; }
+.gprog-txt .linkbtn { min-height: 44px; padding: 0 4px; font-size: 12px; }
+.gbar { height: 6px; border-radius: 99px; background: var(--accent-pale); overflow: hidden; margin-top: 2px; }
+/* v1.4 경량화: width 대신 scaleX — 합성(compositor)만으로 자라서 리플로우 0 */
+.gbar i { display: block; height: 100%; width: 100%; border-radius: 99px; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform .25s ease-out; }
+
+.gsteps { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.gstep {
+  width: 100%; text-align: left;
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--fill); color: var(--ink);
+  border: 1.5px solid transparent; border-radius: 16px;
+  padding: 12px 12px 12px 12px; min-height: 60px;
+}
+.gstep:active { transform: translateY(1px); }
+.gstep:focus-visible { outline: 2px solid var(--accent-mid); outline-offset: 2px; }
+.gstep .gn {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent-deep); color: var(--on-deep);
+  font-size: 13px; font-weight: 800;
+  display: grid; place-items: center; margin-top: 1px;
+}
+.gstep .gtext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.gstep .gt { font-size: 14.5px; font-weight: 800; line-height: 1.45; }
+.gstep .gt b { font-weight: 800; }
+.gstep .gd { font-size: 11.5px; color: var(--ink-2); line-height: 1.45; }
+.gwarn {
+  display: block; margin-top: 6px; padding: 7px 9px;
+  border-radius: 10px; border: 1px solid var(--accent-ring);
+  background: var(--card); color: var(--ink);
+  font-size: 12.5px; font-weight: 800; line-height: 1.45;
+}
+.gstep .gbox {
+  flex: none; width: 26px; height: 26px; border-radius: 9px;
+  border: 1.5px solid var(--accent-line); background: var(--card); color: var(--accent);
+  display: grid; place-items: center; margin-top: 1px;
+}
+.gstep.done { background: var(--accent-pale); border-color: var(--accent-ring); }
+.gstep.done .gn { background: var(--accent); color: var(--on-accent); }
+.gstep.done .gbox { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.gstep.done .gt { color: var(--ink); }
+
+.gdone { margin-top: 12px; background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 16px; padding: 14px 12px 12px; text-align: center; }
+.gdone b { display: block; font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+.gdone span { display: block; font-size: 12.5px; color: var(--ink-2); }
+.gdone .gwarn { margin: 8px 0 2px; font-size: 13px; color: var(--ink); }
+
+.copy-hint { margin: 8px 0 0 !important; }
+
+/* v1.1 `아이디` sheet — big selectable handle + selectable profile URL */
+.idbox {
+  margin-top: 10px; padding: 12px 13px;
+  border-radius: 14px; border: 1px solid var(--accent-line);
+  background: var(--accent-soft); color: var(--accent-deep);
+  font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+  outline: none;
+}
+.idbox:focus { border-color: var(--accent-mid); box-shadow: 0 0 0 3px var(--accent-pale); }
+.idsub { margin-top: 12px; font-size: 12px; font-weight: 800; color: var(--ink-2); }
+.idurl {
+  margin-top: 6px; padding: 11px 13px;
+  border-radius: 12px; border: 1px solid var(--line);
+  background: var(--fill); color: var(--ink);
+  font-size: 13px; line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+  outline: none;
+}
+.idurl:focus { border-color: var(--accent-mid); box-shadow: 0 0 0 3px var(--accent-pale); }
+.sheet > p.idnote { margin: 12px 0 0; font-size: 12px; line-height: 1.55; color: var(--ink-2); }
+/* v1.4: 이미 복사 표시한 계정이면 시트 안에서 바로 해제(44px 링크) */
+.sheet > p.idnote.iduncopy { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.sheet > p.idnote.iduncopy .linkbtn { min-height: 44px; font-size: 12.5px; color: var(--ink-2); }
+.sheet > p.idopen { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
+.idopen a { color: var(--accent-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--accent-line); }
+.copysheet {
+  display: block; width: 100%; height: 34dvh; min-height: 160px; max-height: 300px;
+  margin-top: 10px; padding: 12px 13px;
+  border-radius: 14px; border: 1px solid var(--line);
+  background: var(--fill); color: var(--ink);
+  font-size: 13px; line-height: 1.55; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; overflow-y: auto; overflow-x: hidden; resize: none; outline: none;
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+}
+.copysheet:focus { border-color: var(--accent-mid); box-shadow: 0 0 0 3px var(--accent-pale); }
+.copybtns { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.copybtns .btn.big { margin-top: 0; min-height: 48px; }
+.copybtns .btn.primary.big { min-height: 54px; }
+
+.sheet details { border-top: 1px solid var(--line); padding: 2px 0; }
+.sheet details:first-of-type { margin-top: 16px; border-top: 1px solid var(--line); }
+.sheet details summary {
+  list-style: none; cursor: pointer;
+  min-height: 48px; display: flex; align-items: center; gap: 8px;
+  font-size: 13.5px; font-weight: 800;
+}
+.sheet details summary::-webkit-details-marker { display: none; }
+.sheet details summary::after { content: "+"; margin-left: auto; font-size: 18px; font-weight: 700; color: var(--ink-3); }
+.sheet details[open] summary::after { content: "–"; }
+.sheet details p { font-size: 13px; line-height: 1.6; color: var(--ink-2); margin: 0 0 12px; }
+
+.snaplist, .acctlist { list-style: none; margin: 12px 0 0; padding: 0; }
+.snaplist li, .acctlist li {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.snaplist li:last-child, .acctlist li:last-child { border-bottom: 0; }
+.sinfo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
+.sinfo b { font-size: 14px; font-weight: 800; }
+.sinfo .scount { flex-basis: 100%; font-size: 12px; color: var(--ink-2); }
+.ainfo { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.ainfo b { font-size: 14.5px; font-weight: 800; overflow-wrap: anywhere; }
+.act { display: flex; gap: 6px; flex: none; }
+
+.field { width: 100%; height: 48px; margin-top: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--fill); padding: 0 14px; font-size: 15px; font-weight: 600; outline: none; }
+.field:focus { border-color: var(--accent-mid); box-shadow: 0 0 0 3px var(--accent-pale); }
+.hint { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 12px);
+  max-width: calc(100vw - 32px);
+  background: var(--accent-deep); color: var(--bg);
+  padding: 10px 14px; border-radius: 14px;
+  font-size: 13px; font-weight: 700; line-height: 1.4; text-align: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s ease-out, transform .2s ease-out;
+  z-index: 200;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* v1.4: 되돌리기(Undo) 토스트 — 버튼이 있는 동안만 탭을 받는다(44px 버튼) */
+.toast.has-act { pointer-events: auto; display: flex; align-items: center; gap: 10px; text-align: left; padding: 4px 4px 4px 14px; }
+.toast-act {
+  flex: none; min-height: 44px; padding: 0 12px;
+  border-radius: 10px; border: 1px solid currentColor;
+  background: transparent; color: inherit;
+  font-size: 13px; font-weight: 800; white-space: nowrap;
+}
+.toast-act:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* ---------- v1.2: language toggle / balance bar / sort / next check / promo / trend ---------- */
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.langbtn {
+  flex: none; min-height: 44px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--accent-line);
+  background: var(--card); color: var(--accent-deep);
+  font-size: 12.5px; font-weight: 800; letter-spacing: .01em;
+}
+.langbtn:active { background: var(--fill); }
+.langbtn:focus-visible { outline: 2px solid var(--accent-mid); outline-offset: 2px; }
+
+.balance { margin-top: 12px; padding: 12px 12px 11px; border-radius: 16px; border: 1px solid var(--line); background: var(--fill); }
+.bal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.bal-head b { font-size: 13px; font-weight: 800; color: var(--accent-deep); }
+.bal-head span { font-size: 11.5px; color: var(--ink-2); }
+.bal-head span b { font-size: 12.5px; color: var(--accent-deep); }
+.balrow { margin-top: 9px; }
+.balrow .bl { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+.balbar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--accent-pale); }
+.balbar i { display: block; height: 100%; }
+.balbar .seg-a { background: var(--accent); }
+.balbar .seg-b { background: var(--accent-alt); }
+.balleg { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 4px; font-size: 11px; color: var(--ink-2); }
+.balleg span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.a { background: var(--accent); }
+.dot.b { background: var(--accent-alt); }
+
+.sortrow { display: flex; align-items: center; gap: 8px; margin-top: 8px; min-width: 0; }
+.sortlab { font-size: 12px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+.sortsel {
+  flex: 1; min-width: 0; height: 44px; padding: 0 10px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font-size: 13px; font-weight: 700; outline: none;
+}
+.sortsel:focus { border-color: var(--accent-mid); box-shadow: 0 0 0 3px var(--accent-pale); }
+
+.nextcheck {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 10px; padding: 6px 4px 6px 12px;
+  border-radius: 12px; background: var(--fill); border: 1px solid var(--line);
+  font-size: 12.5px; color: var(--ink-2); line-height: 1.45;
+}
+.nextcheck b { color: var(--ink); font-weight: 800; }
+.nextcheck.overdue { background: var(--accent-pale); border-color: var(--accent-ring); color: var(--ink); }
+.nextcheck .linkbtn { flex: none; }
+
+
+/* v1.2 ad slot CSS — 04. Lavender tokens only (spec §8-3). No --accent filled buttons in ads. */
+.adslot { position: relative; }
+.ad-card { margin-top: 14px; padding: 12px; border-radius: 14px; border: 1px solid var(--line);
+           background: var(--card); box-shadow: var(--shadow-sm); }
+.ad-head { display: flex; align-items: center; gap: 6px; height: 20px; padding-right: 40px; }
+.ad-label { font-size: 10px; font-weight: 800; line-height: 1; padding: 3px 6px; border-radius: 6px;
+            background: var(--accent-pale); color: var(--accent-deep); }
+.ad-provider { font-size: 10.5px; color: var(--ink-3); }
+.ad-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; background: transparent;
+            color: var(--ink-3); font-size: 14px; line-height: 1; display: grid; place-items: center; }
+.ad-link { display: flex; align-items: center; gap: 10px; margin-top: 8px; text-decoration: none; color: inherit; }
+.ad-thumb { width: 56px; height: 56px; flex: none; border-radius: 10px; object-fit: cover; }
+.ad-txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ad-title { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--ink);
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ad-desc { font-size: 12px; line-height: 1.45; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-go { margin-left: auto; flex: none; font-size: 16px; color: var(--ink-3); }
+.ad-disclosure { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line);
+                 font-size: 11px; line-height: 1.45; color: var(--ink-2); }
+.ad-slim { margin-top: 14px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line);
+           background: var(--card); }
+.ad-slim-row { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding-right: 44px; }
+.ad-slim-row .ad-link { margin-top: 0; flex: 1; min-width: 0; gap: 6px; }
+.ad-slim-row .ad-link b { font-size: 12.5px; font-weight: 700; line-height: 1.3; overflow: hidden;
+                          text-overflow: ellipsis; white-space: nowrap; }
+.ad-slim .ad-disclosure { margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--line);
+                          font-size: 10.5px; line-height: 1.3; }
+.ad-slim .ad-close { top: 0; }
+.tips-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.tips-list li { display: flex; align-items: center; gap: 10px; min-height: 96px; padding: 10px 0;
+                border-bottom: 1px solid var(--line); }
+.tips-list li:last-child { border-bottom: 0; }
+.tips-list .ad-thumb { width: 64px; height: 64px; border-radius: 12px; }
+.tip-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.tip-txt b { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.tip-txt span { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+.ad-note { margin: 8px 0 0 !important; padding: 9px 11px; border-radius: 12px; background: var(--fill); color: var(--ink-2) !important; font-size: 11.5px !important; line-height: 1.5 !important; }
+.ropt.soon { opacity: .62; }
+.ropt small.ok { color: var(--accent-deep); font-weight: 800; }
+
+
+.trend { margin-top: 12px; padding: 10px 10px 8px; border-radius: 14px; background: var(--fill); }
+.trend h4 { margin: 0 0 6px; font-size: 12px; font-weight: 800; color: var(--ink-2); }
+.trend-bars { display: flex; align-items: flex-end; gap: 6px; height: 84px; }
+.trend-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; height: 100%; }
+.trend-col i { display: block; width: 100%; max-width: 34px; border-radius: 6px 6px 3px 3px; background: var(--accent-alt); min-height: 4px; }
+.trend-col.latest i { background: var(--accent); }
+.trend-col em { font-style: normal; font-size: 10px; font-weight: 800; color: var(--ink); }
+.trend-col span { font-size: 9.5px; color: var(--ink-3); white-space: nowrap; }
+.sdelta { font-size: 11.5px; font-weight: 800; color: var(--accent-deep); }
+
+.ropts { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.ropt {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 52px; padding: 0 14px; border-radius: 14px;
+  border: 1.5px solid var(--line); background: var(--fill); color: var(--ink);
+  font-size: 14px; font-weight: 800; text-align: left;
+}
+.ropt.on { border-color: var(--accent); background: var(--accent-pale); }
+.ropt small { font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+
+@media (max-width: 359px) {
+  .wrap { padding-left: 12px; padding-right: 12px; }
+  .panel { padding: 14px; }
+  .brand h1 { font-size: 22px; }
+  .step3 b { font-size: 12.5px; }
+  .step3 span { font-size: 10px; }
+  .ava { width: 34px; height: 34px; font-size: 14px; }
+  .row { gap: 7px; }
+  .ract { gap: 5px; }
+  .rbtn { padding: 0 8px; font-size: 12px; }
+  .uname { font-size: 14px; }
+  /* v1.4: 320px에서도 검색 placeholder(검색 / Search)가 잘리지 않게 툴바를 살짝 조인다 */
+  .toolbar { gap: 6px; }
+  .tbtn { padding: 0 8px; font-size: 12px; }
+  .search input { padding: 0 8px 0 30px; }
+  .search svg { left: 9px; width: 15px; height: 15px; }
+}
+
+/* v1.4 모션 접근성 — 맨 끝(모든 컴포넌트 규칙 뒤)이라 캐스케이드에서 확실히 이긴다 */
+@media (prefers-reduced-motion: reduce) {
+  .sheet { animation: none; }
+  .toast { transition: none; }
+  .gbar i { transition: none; }
+  .btn:active, .chip:active, .kpi:active, .pchip:active, .gstep:active, .step3.tap:active, .rbtn:active, .tab:active { transform: none; }
+}
+</style>
+<!-- PWA injection (build_web.py; original index.html is untouched) -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="application-name" content="맞팔체크">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="맞팔체크">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>.foot .pwa-legal{margin-top:6px}.foot .pwa-legal a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:12px;color:var(--ink-2);text-decoration:underline}</style>
+<script>
+/* TWA는 startUrl에 ?mc_channel=play 를 붙여 실행됩니다. 웹/PWA는 값이 없어 기본 'web'으로 동작합니다. */
+(function () {
+  try {
+    var m = new URLSearchParams(window.location.search).get('mc_channel');
+    if (m === 'play' || m === 'pickle' || m === 'web') window.__MC_CHANNEL = m;
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><img src="data:image/png;base64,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" alt="" width="36" height="36"></div>
+        <div class="brand-txt">
+          <h1 data-i18n>맞팔체크</h1>
+          <p class="tagline" data-i18n>인스타 맞팔·언팔 한눈에 보기</p>
+        </div>
+      </div>
+      <button class="langbtn" id="btnLang" type="button" aria-label="Language: 한국어" title="Language">EN</button>
+    </div>
+    <div class="hero-row">
+      <div class="trust" aria-label="안전 약속: 로그인 없이, 내 폰에서만 안전하게" data-i18n-aria>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span data-i18n>로그인 없이 · 내 폰에서만 안전하게</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="acctbar" aria-label="계정 전환">
+    <div class="acct-scroll" id="acctRow"></div>
+    <button class="gear" id="btnAcctManage" type="button" aria-label="계정 관리" title="계정 관리" data-i18n-aria>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>
+    </button>
+  </section>
+
+  <section class="panel snapcard" id="snapPanel" aria-label="기록과 파일 올리기"></section>
+
+  <section class="panel results" id="resultPanel" aria-label="분석 결과" hidden>
+    <div class="tabs" id="tabs" role="tablist" aria-label="결과 목록"></div>
+    <div class="periodbar" id="periodBar" hidden></div>
+    <div class="toolbar">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="searchInput" type="search" placeholder="검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="검색" data-i18n-ph>
+      </label>
+      <button class="tbtn" id="btnCopyCsv" type="button" title="엑셀용으로 복사" aria-label="엑셀용으로 저장" data-i18n data-i18n-aria>엑셀용 저장</button>
+      <button class="tbtn strong" id="btnCopyTxt" type="button" data-i18n>목록 복사</button>
+    </div>
+    <div class="sortrow">
+      <label class="sortlab" for="sortSel" data-i18n>정렬</label>
+      <select class="sortsel" id="sortSel">
+        <option value="recent" data-i18n>최근 변화순</option>
+        <option value="az" data-i18n>이름 A–Z</option>
+        <option value="short" data-i18n>짧은 아이디 순</option>
+        <option value="long" data-i18n>긴 아이디 순</option>
+        <option value="oldest" data-i18n>오래된 선팔순</option>
+      </select>
+    </div>
+    <div id="notice"></div>
+    <div class="copiedbar" id="copiedBar" hidden></div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <footer class="foot">
+    <p data-i18n>로그인 0 · 서버 전송 0 · 방해 광고 0<br>내 정보는 이 기기 안에만 저장돼요. 어디로도 보내지 않아요.</p>
+    <p class="foot-promo" data-i18n>광고는 출시 때 쿠팡 파트너스 제휴 링크뿐이에요.</p>
+    <p><button class="linkbtn" id="btnTips" type="button" data-i18n>인스타 운영 팁 · 장비</button> · <button class="linkbtn" id="btnSettings" type="button" data-i18n>언어 · 광고 설정</button></p>
+    <p><button class="linkbtn" id="btnDemoFoot" type="button" data-i18n>처음이신가요? 샘플로 먼저 보기</button></p>
+      <p class="pwa-legal"><a href="./privacy-policy-ko.html">개인정보 처리방침</a> · <a href="./privacy-policy-en.html" lang="en">Privacy Policy</a></p>
+  </footer>
+</div>
+
+<input type="file" id="fileInput" multiple hidden aria-hidden="true" tabindex="-1">
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     맞팔체크 — zero-login Instagram unfollow / mutual tracker
+     Everything runs on-device. No network, no login. Affiliate links are plain <a> tags (no SDK).
+     ========================================================= */
+
+  var PREFIX = 'mc1:';
+  var K_ACCOUNTS = PREFIX + 'accounts';
+  var K_CURRENT = PREFIX + 'current';
+  var K_SEED = PREFIX + 'seed';
+  var K_LOCALE = 'mc1:locale';
+  var K_AD_OPTOUT = 'mc1:ad-optout';
+  var K_AD_OFF = 'mc1:ad-off:';
+  var K_REMIND = PREFIX + 'remind';
+  var SEED_VER = 'v10';
+  var PAGE = 200;
+
+  /* =========================================================
+     v1.2 i18n — KO (default, source) + EN.
+     Every user-facing string stays Korean in the source and is
+     wrapped with the tr() helper); EN maps the exact Korean string.
+     ========================================================= */
+
+  var LANG = 'ko';
+  var LOCALE = 'ko';
+  var LOCALES = { ko: 1, en: 1, ja: 1, es: 1 };
+
+  /* EN dictionary: Korean source string → English */
+  var EN = {
+    "맞": "F",
+    "맞팔체크": "FollowCheck",
+    "인스타 맞팔·언팔 한눈에 보기": "Follow-back & unfollow tracker for Instagram",
+    "로그인 없이 · 내 폰에서만 안전하게": "No login · stays on your phone",
+    "안전 약속: 로그인 없이, 내 폰에서만 안전하게": "Privacy promise: no login, stays on your phone",
+    "계정 관리": "Manage accounts",
+    "아이디 검색": "Search username",
+    "검색": "Search",
+    "엑셀용으로 복사": "Copy for spreadsheet",
+    "엑셀용으로 저장": "Save for Excel",
+    "목록 복사": "Copy list",
+    "정렬": "Sort",
+    "최근 변화순": "Recent changes",
+    "이름 A–Z": "Name A–Z",
+    "짧은 아이디 순": "Shortest handle",
+    "긴 아이디 순": "Longest handle",
+    "처음이신가요? 샘플로 먼저 보기": "First time? Try the sample first",
+    "저장 공간이 부족해요. 지난 기록을 정리해 주세요.": "Not enough storage space. Please clear some old records.",
+    "계정": "Account",
+    "내 계정": "My account",
+    "‘{name}’ 계정으로 전환했어요": "Switched to “{name}”",
+    "ZIP 파일이 아니에요.": "That file is not a ZIP file.",
+    "ZIP이 너무 커서 브라우저에서 열 수 없어요.": "This ZIP is too large to open in the browser.",
+    "ZIP 파일이 손상됐어요.": "This ZIP file is damaged.",
+    "지원하지 않는 ZIP 압축 방식이에요 ({m}).": "This ZIP uses an unsupported compression method ({m}).",
+    "ZIP 압축 데이터가 손상됐어요.": "The compressed ZIP data is damaged.",
+    "이 ZIP에는 HTML로 들어 있어요. 내보내기 만들 때 형식을 \"JSON\"으로 선택해 주세요.": "This ZIP contains HTML files. When you create the export, choose the \"JSON\" format.",
+    "ZIP 안에 followers_*.json / following.json이 없어요. 내보내기 항목에서 \"팔로워 및 팔로잉\"을 체크했는지 확인해 주세요.": "The ZIP has no followers_*.json / following.json inside. Check that \"Followers and following\" was ticked in the export.",
+    "ZIP에서 팔로워·팔로잉 목록을 찾지 못했어요.": "Could not find follower or following lists in this ZIP.",
+    "{file} 파일을 JSON으로 읽지 못했어요.": "Could not read {file} as JSON.",
+    "{file} 안에서 팔로워 목록을 찾지 못했어요.": "Could not find a follower list inside {file}.",
+    "{file} — ZIP 또는 JSON 파일만 올릴 수 있어요.": "{file} — only ZIP or JSON files can be uploaded.",
+    "파일": "File",
+    "{file}을(를) 읽지 못했어요.": "Could not read {file}.",
+    "팔로워 {n}명 확인 — ‘팔로잉’ 파일도 함께 올려 주세요": "Found {n} followers — now upload your “following” file too",
+    "팔로잉 {n}명 확인 — ‘팔로워’ 파일도 함께 올려 주세요": "Found {n} following — now upload your “followers” file too",
+    "팔로워·팔로잉 목록을 찾지 못했어요. 인스타 공식 내보내기 ZIP인지 확인해 주세요.": "Could not find follower or following lists. Check that this is your official Instagram export ZIP.",
+    "파일을 읽지 못했어요.": "Could not read the file.",
+    "최근 기록과 내용이 똑같아요 — 새로 저장하지 않았어요": "Same as your latest record — not saved again",
+    "저장 완료! 이전 기록과 비교했어요 — 끊긴 사람 {un} · 새 팔로워 {nf}": "Saved! Compared with your last record — lost {un} · new followers {nf}",
+    "오늘 기록을 저장했어요 · 팔로워 {f} · 팔로잉 {g}": "Saved today’s record · Followers {f} · Following {g}",
+    "샘플 체험": "Sample records",
+    "샘플 기록 2개를 불러왔어요 — 자유롭게 눌러 보세요": "Loaded 2 sample records — tap around freely",
+    "팔로우 시작 {d}": "Following since {d}",
+    "팔로우한 날 {d}": "Followed you {d}",
+    "샘플": "Sample",
+    "+ 계정 추가": "+ Add account",
+    "팔로워 {n}명": "Followers {n}",
+    "팔로잉 {n}명": "Following {n}",
+    "‘팔로잉’ 파일": "“following” file",
+    "‘팔로워’ 파일": "“followers” file",
+    "확인 — {need}도 함께 올려 주세요.": "found — please upload your {need} too.",
+    "취소": "Cancel",
+    "팔로우 밸런스": "Follow balance",
+    "맞팔 비율": "Mutual rate",
+    "내가 팔로우하는 {n}명 중": "Of the {n} you follow",
+    "맞팔 {m} · 맞팔 안 함 {k}": "Mutual {m} · No follow-back {k}",
+    "맞팔": "Mutual",
+    "맞팔 안 함": "No follow-back",
+    "나를 팔로우하는 {n}명 중": "Of the {n} following you",
+    "맞팔 {m} · 팬 {k}": "Mutual {m} · Fans {k}",
+    "팬": "Fans",
+    "오늘이 체크일이에요": "Today is check day",
+    "{n}일 뒤": "in {n} days",
+    "다음 체크일 <b>{d}</b>": "Next check <b>{d}</b>",
+    "알림 설정": "Reminder",
+    "내 인스타 파일만 올리면<br>누가 맞팔을 끊었는지 바로 보여요": "Upload your Instagram file<br>and see who unfollowed you at a glance",
+    "인스타에서 받은 파일 하나면 돼요. 로그인도, 설치도 필요 없어요.": "One file from Instagram is all you need. No login, no install.",
+    "파일 받는 방법 보기": "See how to get your file",
+    "파일 받기": "Get file",
+    "눌러서 보기 ›": "Tap to view ›",
+    "내 인스타 파일 올리기": "Upload my Instagram file",
+    "올리기": "Upload",
+    "파일 고르면 끝": "Just pick the file",
+    "바로 확인": "See results",
+    "자동으로 정리": "Sorted for you",
+    "<b>압축 풀지 마세요!</b> 받은 ZIP 파일 그대로 바로 올리세요": "<b>Don’t unzip!</b> Upload the ZIP file exactly as you received it",
+    "처음이신가요? 1초 만에 샘플로 보기": "First time? Try the sample in one tap",
+    "최근 기록 <b>{d}</b>": "Latest record <b>{d}</b>",
+    "이전 기록({d})과 자동 비교했어요": "Compared with your previous record ({d})",
+    "첫 기록이에요 · 며칠 뒤 새 파일을 한 번 더 올리면 끊긴 사람을 찾아 드려요": "This is your first record · upload a new file in a few days to see who left",
+    "기록 {n}개 ›": "Records {n} ›",
+    "내가 팔로우만 해요": "You follow, they don’t",
+    "끊긴 사람": "Lost followers",
+    "나를 언팔한 사람": "Stopped following you",
+    "다음 기록부터": "From your next record",
+    "새 팔로워": "New followers",
+    "새로 나를 팔로우": "Newly following you",
+    "나는 팔로우 안 해요": "They follow, you don’t",
+    "새 파일 올려서 비교하기": "Upload a new file to compare",
+    "내가 팔로우하지만 <b>상대는 나를 팔로우하지 않는</b> 사람이에요. 브랜드·공식계정은 ‘보관’을 누르면 잠시 보관함으로 옮겨져요.": "People you follow who <b>don’t follow you back</b>. For brands or official accounts, tap “Archive” to tuck them away here for now.",
+    " 지금 보관한 계정 {n}명은 ‘보관’ 탭에서 다시 볼 수 있어요.": " {n} archived accounts are still in the “Archive” tab.",
+    "<b>오늘 기록 저장 완료!</b> 며칠 뒤 새 파일을 한 번 더 올리면 그사이에 끊긴 사람을 자동으로 찾아 드려요.": "<b>Today’s record is saved!</b> Upload a new file in a few days and we’ll find who stopped following you in between.",
+    "이전 기록({p})에는 있었는데 최근 기록({l})에서 사라진 사람이에요. <b>탈퇴·비활성화·아이디를 바꾼 계정</b>도 여기에 보일 수 있어요. 브랜드·공식계정은 ‘보관’을 누르면 잠시 보관함으로 옮겨져요.": "These people were in your previous record ({p}) and are gone from the latest one ({l}). <b>Deleted, deactivated or renamed accounts</b> can appear here too. For brands or official accounts, tap “Archive”.",
+    "<b>오늘 기록 저장 완료!</b> 며칠 뒤 새 파일을 한 번 더 올리면 그사이 새로 나를 팔로우한 사람을 알려 드려요.": "<b>Today’s record is saved!</b> Upload a new file in a few days and we’ll show who started following you in between.",
+    "최근 기록에서 새로 나를 팔로우한 사람이에요.": "People who started following you since the previous record.",
+    "나를 팔로우하는데 <b>내가 맞팔하지 않은</b> 사람이에요.": "People who follow you that <b>you don’t follow back</b>.",
+    "서로 팔로우 중인 사람이에요.": "People you follow each other with.",
+    "‘보관’을 눌러 보관해 둔 계정이에요. <b>다시 보기</b>를 누르면 원래 목록으로 돌아와요.": "Accounts you saved with “Archive”. Tap <b>Show again</b> to put one back in its list.",
+    "검색 결과가 없어요": "No results",
+    "맞팔 안 한 사람이 없어요": "Everyone follows you back",
+    "그사이 나를 언팔한 사람이 없어요": "Nobody unfollowed you since then",
+    "아직 비교할 기록이 없어요": "No record to compare yet",
+    "새로 나를 팔로우한 사람이 없어요": "No new followers since then",
+    "맞팔 안 된 팬이 없어요": "No fans waiting for a follow-back",
+    "맞팔 중인 사람이 없어요": "No mutual followers yet",
+    "보관한 계정이 없어요": "No archived accounts",
+    "표시할 사람이 없어요": "Nobody to show",
+    "다른 아이디로 검색해 보세요.": "Try another username.",
+    "이번 기록에서는 끊긴 사람이 없었어요.": "Nobody left this round.",
+    "며칠 뒤 새 파일을 한 번 더 올리면 그사이에 끊긴 사람을 자동으로 찾아 드려요.": "Upload a new file in a few days and we’ll find who stopped following you in between.",
+    "이번 기록에는 새 팔로워가 없었어요.": "No new followers this round.",
+    "며칠 뒤 새 파일을 한 번 더 올리면 새로 팔로우한 사람을 알려 드려요.": "Upload a new file in a few days and we’ll show who started following you.",
+    "브랜드·공식계정처럼 정리 대상이 아닌 계정에 ‘보관’을 눌러 보세요.": "Tap “Archive” on accounts you don’t need to track, like brands or official accounts.",
+    "보관한 계정은 ‘보관’ 탭에서 다시 볼 수 있어요.": "Archived accounts are kept in the “Archive” tab.",
+    "모두 맞팔 중이에요.": "Everyone follows you back.",
+    "목록이 비어 있어요.": "This list is empty.",
+    "원래 {t} 목록": "Was in: {t}",
+    "{u} 다시 보기": "Show {u} again",
+    "다시 보기": "Show again",
+    "{u} 보관": "Archive {u}",
+    "보관": "Archive",
+    "{u} 아이디 보기": "View ID of {u}",
+    "아이디": "ID",
+    "검색 결과 {n}명": "{n} results",
+    "더 보기 ({n}명 남음)": "Show more ({n} left)",
+    "파일 받는 방법": "How to get your file",
+    "인스타 앱에서 아래 14단계를 화면 그대로 하나씩 따라 눌러 주세요. 한 번만 해 두면 돼요.": "In the Instagram app, follow these 14 steps one by one, exactly as they appear. You only need to do this once.",
+    "완료": "done",
+    "체크 지우기": "Clear checks",
+    "다 됐어요! 14단계 모두 끝났어요!": "All done! You finished all 14 steps!",
+    "압축 풀지 마세요! 받은 ZIP 파일 그대로 바로 올리세요": "Don’t unzip! Upload the ZIP file exactly as you received it",
+    "다 됐어요! 파일 올리기": "All done — upload my file",
+    "왜 두 번째 파일부터 ‘끊긴 사람’이 보이나요?": "Why do “Lost followers” only appear from the second file?",
+    "파일 하나에는 그 순간의 상태만 담겨 있어요. 이전 기록과 비교해야 그사이 나를 언팔한 사람을 알 수 있어요. 오늘 파일을 받아 두고, 며칠~한 주 뒤 새 파일을 올리면 바로 비교돼요.": "One file only shows the state at that moment. You need an earlier record to see who unfollowed you in between. Save a file today, then upload a new one a few days or a week later.",
+    "탈퇴·비활성화·아이디를 바꾼 계정은요?": "What about deleted, deactivated or renamed accounts?",
+    "팔로워 목록에서 빠지면 ‘끊긴 사람’처럼 보일 수 있어요. 의심되는 계정은 ‘아이디’를 눌러 아이디를 복사한 뒤 인스타 앱에서 직접 찾아 확인해 보세요.": "If an account drops out of your followers it can look like a lost follower. For anything doubtful, tap “ID” to copy the handle and check it in the Instagram app.",
+    "비밀번호를 입력하나요?": "Do I enter my password?",
+    "아니요. 로그인도 비밀번호 입력도 없어요. 파일은 이 폰 밖으로 나가지 않아요.": "No. There is no login and no password. Your file never leaves this phone.",
+    "내 정보는 어디에 저장되나요?": "Where is my data stored?",
+    "이 폰(브라우저) 안에만 저장돼요. 어디로도 보내지 않고, 결과를 보려고 광고를 보거나 결제하지 않아요.": "Only on this phone (in your browser). Nothing is sent anywhere, and you never watch an ad or pay to see your results.",
+    "닫기": "Close",
+    "대화상자": "Dialog",
+    "지난 기록": "Past records",
+    "새 파일을 올릴 때마다 기록이 하나씩 쌓여요. 최근 기록 2개를 자동으로 비교해요.": "Every new file adds a record. The two latest records are compared automatically.",
+    "팔로워 변화 추이": "Follower trend",
+    "최근 기록": "Latest",
+    "이전 기록": "Previous",
+    "팔로워 {d} · 끊긴 사람 {l} · 새 팔로워 {g}": "Followers {d} · lost {l} · new {g}",
+    "팔로워 {f} · 팔로잉 {g}": "Followers {f} · Following {g}",
+    "{d} 기록 지우기": "Delete the record from {d}",
+    "지우기": "Delete",
+    "이 계정의 기록 모두 지우기": "Delete all records for this account",
+    "매주 (7일마다)": "Weekly (every 7 days)",
+    "2주마다 (14일)": "Every 2 weeks (14 days)",
+    "알림 끄기": "Turn reminders off",
+    "체크일 알림": "Check-day reminder",
+    "이 기기에서 앱을 열 때 체크할 날이 지났으면 홈에 알려 드려요. 서버가 없어서 휴대폰 푸시 알림은 보내지 않아요.": "When you open the app on this device after check day has passed, the home screen will tell you. There is no server, so no push notifications are sent.",
+    "선택됨": "Selected",
+    "캘린더에 넣기 (.ics)": "Add to calendar (.ics)",
+    "맞팔체크 — 새 인스타 파일 올려서 변화 확인": "FollowCheck — upload a new Instagram file to see changes",
+    "인스타에서 새 파일을 내보내 맞팔체크에 올리면 그사이 끊긴 사람을 알려 드려요.": "Export a new file from Instagram and upload it to FollowCheck to see who stopped following you in between.",
+    "캘린더 파일을 만들었어요 — 열어서 추가하세요": "Calendar file created — open it to add the reminder",
+    "캘린더 파일을 만들지 못했어요": "Could not create the calendar file",
+    "계정마다 기록과 보관한 계정을 따로 저장해요. 인스타 계정이나 브랜드별로 나눠 쓰세요.": "Each account keeps its own records and archived list. Use one per Instagram or brand account.",
+    "사용 중": "In use",
+    "이름 변경": "Rename",
+    "삭제": "Delete",
+    "계정 추가": "Add account",
+    "계정마다 기록과 보관한 계정을 따로 저장해요. 인스타 계정 이름이나 용도를 적어 주세요.": "Each account keeps its own records and archived list. Enter an Instagram name or a purpose.",
+    "예: 내 인스타 계정": "e.g. My Instagram",
+    "최대 24자 · 언제든 이름을 바꿀 수 있어요": "Up to 24 characters · you can rename it anytime",
+    "계정 만들기": "Create account",
+    "계정 이름을 적어 주세요": "Please enter an account name",
+    "계정 이름 변경": "Rename account",
+    "저장": "Save",
+    "이름을 적어 주세요": "Please enter a name",
+    "계정 이름을 바꿨어요": "Account renamed",
+    "계정이 하나뿐이라 지울 수 없어요": "You can’t delete your only account",
+    "계정 삭제": "Delete account",
+    "‘<b>{name}</b>’ 계정과 기록 {n}개, 보관한 계정 목록이 모두 지워져요. 되돌릴 수 없어요.": "The “<b>{name}</b>” account, its {n} records and its archived list will all be deleted. This cannot be undone.",
+    "삭제하기": "Delete",
+    "계정을 삭제했어요": "Account deleted",
+    "기록 지우기": "Delete record",
+    "<b>{d}</b> 기록을 지울까요?<br>이 기록이 비교 기준이면 ‘끊긴 사람’ 결과가 달라져요.": "Delete the record from <b>{d}</b>?<br>If this record is the comparison base, the “Lost followers” result will change.",
+    "기록을 지웠어요": "Record deleted",
+    "기록 모두 지우기": "Delete all records",
+    "‘<b>{name}</b>’의 기록 {n}개를 모두 지울까요? 보관한 계정 목록은 그대로 남아요.": "Delete all {n} records of “<b>{name}</b>”? The archived list stays.",
+    "모두 지우기": "Delete all",
+    "기록을 모두 지웠어요": "All records deleted",
+    "복사됐어요! 안 되면 아래 아이디를 길게 눌러 복사하세요.": "Copied! If not, long-press the handle below to copy.",
+    "길게 눌러 복사하세요.": "Long-press to copy.",
+    "아이디 복사": "Copy ID",
+    "인스타 아이디": "Instagram ID",
+    "프로필 주소": "Profile URL",
+    "전체 선택": "Select all",
+    "아이디 복사하기": "Copy ID",
+    "아이디 선택": "Select ID",
+    "아이디를 복사했어요!": "ID copied!",
+    "아이디를 선택했어요 — 길게 눌러 복사하세요": "ID selected — long-press to copy",
+    "돌아가기 (이전으로)": "Back to list",
+    "돌아가기": "Back",
+    "아이디 복사하기를 누르면 바로 복사돼요. 안 되면 길게 눌러 복사하세요.": "Tap Copy ID to copy it. If that does not work, press and hold the handle to copy.",
+    "복사 표시를 하지 않은 계정이에요": "Not marked as copied",
+    "복사 표시한 계정이에요": "Marked as copied",
+    "복사 표시를 해제했어요": "Copied mark removed",
+    "복사 표시 해제": "Unmark copied",
+    "미니앱 화면에서는 보안상 인스타 앱으로 바로 이동할 수 없어 복사해서 붙여 넣으면 됩니다.": "Inside the mini-app, moving straight to the Instagram app is blocked for security, so copy and paste the handle instead.",
+    "정식 웹(PWA)·앱에서는 한 번에 열립니다.": "The full web app (PWA) and app open it in one tap.",
+    "확인 {n} / {m}명 · 남은 {k}명": "Done {n} / {m} · {k} left",
+    "지금 조건에 맞는 {n}명은 모두 확인했어요. 위에서 조건을 바꾸면 나머지를 이어서 확인할 수 있어요.": "All {n} people matching the current filter are done. Change the filter above to continue.",
+    "되돌리기": "Undo",
+    "복사 표시를 되돌렸어요": "Copied marks restored",
+    "인스타에서 열기": "Open in Instagram",
+    "미니앱 화면에서는 보안상 인스타 앱으로 바로 이동할 수 없어 복사해서 붙여 넣으면 됩니다. 정식 웹(PWA)·앱에서는 한 번에 열립니다.": "Inside the mini-app, moving straight to the Instagram app is blocked for security, so copy and paste the handle instead. The full web app (PWA) and app open it in one tap.",
+    "브라우저에서 직접 열기: ": "Open directly in a browser: ",
+    "복사됐어요! 안 되면 아래 글을 길게 눌러 복사하세요.": "Copied! If not, long-press the text below to copy.",
+    "아래 글을 길게 눌러 복사하세요.": "Long-press the text below to copy.",
+    "{n}명": "{n} accounts",
+    "복사할 목록": "Text to copy",
+    "복사할 계정이 없어요": "Nothing to copy",
+    "username,목록,태그,프로필": "username,list,tag,profile",
+    "[맞팔체크] {label} · {date} 기준 ({n}명)": "[FollowCheck] {label} · {date} ({n})",
+    "올리던 파일을 취소했어요": "Upload cancelled",
+    "전체 선택했어요 — 길게 눌러 복사하세요": "Selected all — long-press to copy",
+    "{u} — 보관했어요 · ‘보관’ 탭에서 다시 볼 수 있어요": "{u} — archived · find it again in the “Archive” tab",
+    "{u} — 목록으로 되돌렸어요": "{u} — put back in the list",
+    "인스타 프로필 오른쪽 위 <b>☰</b> 누르기": "Tap <b>☰</b> at the top right of your Instagram profile",
+    "내 프로필 화면에서 시작해요.": "Start on your own profile screen.",
+    "<b>설정 및 활동</b> → <b>Meta 계정</b> 누르기": "Tap <b>Settings and activity</b> → <b>Accounts Center</b>",
+    "화면 맨 위 ‘내 계정’ 아래에 있어요.": "It sits at the top, under “Your account”.",
+    "<b>내 정보 및 권한</b> 누르기": "Tap <b>Your information and permissions</b>",
+    "‘Meta 계정’ 화면 중간쯤에 있어요.": "About halfway down the Accounts Center screen.",
+    "<b>내 정보 내보내기</b> 누르기": "Tap <b>Export your information</b>",
+    "‘내 정보 및 권한’ 맨 위에 있어요.": "At the top of “Your information and permissions”.",
+    "파란 버튼 <b>[내보내기 만들기]</b> 누르기": "Tap the blue <b>[Create export]</b> button",
+    "내보내기 목록의 파란 버튼이에요.": "It’s the blue button in the export list.",
+    "<b>프로필 선택</b> → <b>내 인스타 계정</b> 선택": "<b>Select profile</b> → choose <b>your Instagram account</b>",
+    "계정이 여러 개면 확인할 계정 1개를 꼭 고르세요!": "If you have several accounts, pick just the one you want to check!",
+    "<b>내보낼 위치 선택</b> → <b>기기로 내보내기</b>": "<b>Select where to export</b> → <b>Export to device</b>",
+    "‘외부 서비스’ 말고 ‘기기로 내보내기’예요!": "Choose “Export to device”, not “External service”.",
+    "<b>내보내기 확인</b> → <b>정보 맞춤 설정</b>": "<b>Review export</b> → <b>Customize information</b>",
+    "기본값 ‘사용 가능한 모든 정보’를 바꿀 거예요.": "You’re about to change the default “All available information”.",
+    "섹션마다 오른쪽 <b>[모두 지우기]</b> 누르기": "Tap <b>[Clear all]</b> on the right of every section",
+    "내 Instagram 활동·개인정보·연결 활동·기록된 정보·보안 및 로그인 정보·외부 앱·기본 설정·광고 정보 체크를 전부 해제해요.": "This unticks every box in Instagram activity, personal information, connections, logged information, security and login, apps and websites, preferences and ads information.",
+    "<b>연결 활동</b> → <b>[팔로워 및 팔로잉]</b> 하나만 체크 → <b>[저장]</b>": "<b>Connections</b> → tick only <b>[Followers and following]</b> → <b>[Save]</b>",
+    "‘1 information type selected’가 표시되는지 확인해요!": "Check that “1 information type selected” is shown!",
+    "<b>기간</b> 누르기 → <b>[전체 기간]</b> 선택 → <b>[저장]</b>": "Tap <b>Date range</b> → choose <b>[All time]</b> → <b>[Save]</b>",
+    "기본값 ‘작년’을 꼭 ‘전체 기간’으로 바꿔요!": "Make sure to change the default “Last year” to “All time”.",
+    "<b>형식</b> 누르기 → <b>[JSON]</b> 선택 → <b>[저장]</b>": "Tap <b>Format</b> → choose <b>[JSON]</b> → <b>[Save]</b>",
+    "기본값 ‘HTML’을 꼭 ‘JSON’으로 바꿔요!": "Make sure to change the default “HTML” to “JSON”.",
+    "파란 버튼 <b>[내보내기 시작]</b> → <b>본인 비밀번호 재확인</b> → <b>[계속]</b>": "Tap the blue <b>[Start export]</b> → <b>re-enter your password</b> → <b>[Continue]</b>",
+    "인스타 자체 보안 확인이에요. 맞팔체크에는 절대 저장되지 않아요.": "This is Instagram’s own security check. FollowCheck never sees or stores it.",
+    "<b>요청됨</b> 확인 → <b>알림 오면 4일 안에 다운로드</b> → <b>그대로 올리기</b>": "<b>Requested</b> → <b>download within 4 days when notified</b> → <b>upload it as is</b>",
+    "인스타 알림이 오면 4일 안에 받을 수 있어요. ‘다운로드’ 폴더에 저장돼요.": "Instagram lets you know when it’s ready; download within 4 days. It lands in your Downloads folder.",
+    "로그인 0 · 서버 전송 0 · 방해 광고 0<br>내 정보는 이 기기 안에만 저장돼요. 어디로도 보내지 않아요.": "No login · No upload · No disruptive ads<br>Your data stays on this device. It is never sent anywhere.",
+    "광고는 출시 때 쿠팡 파트너스 제휴 링크뿐이에요.": "Affiliate links only, clearly labeled — never full-screen.",
+    "인스타 운영 팁 · 장비": "Instagram tips & gear",
+    "언어 · 광고 설정": "Language & ad settings",
+    "광고": "Ad",
+    "광고 닫기": "Close ad",
+    "보기 ›": "View ›",
+    "이 추천 닫기": "Dismiss these picks",
+    "설정": "Settings",
+    "언어와 광고 설정은 이 기기에만 저장돼요.": "Language and ad settings are saved only on this device.",
+    "언어": "Language",
+    "준비 중 · English로 표시": "Coming soon · shown in English",
+    "광고 표시": "Show ads",
+    "꺼짐": "Off",
+    "켜짐": "On",
+    "광고를 끄면 제휴 추천 영역이 표시되지 않아요.": "With ads off, partner recommendation slots are not shown.",
+    "광고는 결과 목록 아래와 팁 시트에만 나오고, 전면 광고는 넣지 않아요.": "Ads appear only below the result list and in the tips sheet — never full-screen.",
+    "미니앱 버전에서는 광고 슬롯이 완전히 꺼져 있어요.": "In the mini-app version, all ad slots are switched off.",
+    "맞팔체크 v1.4 · 개인정보 처리방침은 출시할 때 게시해요.": "FollowCheck v1.4 · Privacy policy will be published at launch.",
+    "광고를 다시 켰어요": "Ads turned back on",
+    "광고를 껐어요": "Ads turned off",
+    "파일은 한 장만, 일주일 뒤 한 번 더": "One file today, one more in a week",
+    "오늘 파일을 저장해 두고, 일주일 뒤 새 파일을 올리면 그사이 끊긴 사람을 찾아 드려요.": "Save today’s file, then upload a new one a week later and we’ll find who stopped following you in between.",
+    "브랜드·공식계정은 ‘보관’으로": "Archive brands and official accounts",
+    "‘보관’을 누르면 목록에서 빠지고, ‘보관’ 탭에서 다시 볼 수 있어요.": "Tap “Archive” to take them out of the list; they wait in the “Archive” tab.",
+    "내보내기 설정 세 가지": "Three export settings to remember",
+    "팔로워 및 팔로잉만 체크 · 기간 ‘전체 기간’ · 형식 ‘JSON’. 이 세 가지만 지키면 돼요.": "Tick only Followers and following · Date range “All time” · Format “JSON”.",
+    "‘끊긴 사람’이 전부 언팔은 아니에요": "“Lost followers” is not always an unfollow",
+    "탈퇴·비활성화·아이디를 바꾼 계정도 여기에 보일 수 있어요.": "Deleted, deactivated or renamed accounts can show up here too.",
+    "파일은 이 기기 밖으로 나가지 않아요": "Your file never leaves this device",
+    "로그인 없이 내 폰에서만 읽고, 이 기기 안에만 저장해요.": "No login — it is read on your phone and stored only on this device.",
+    "엑셀용 저장": "Save for Excel",
+    "오래된 선팔순": "Oldest followed",
+    "선팔 경과기간": "Days since followed",
+    "전체": "All",
+    "7일+": "7d+",
+    "30일+": "30d+",
+    "90일+": "90d+",
+    "오늘": "Today",
+    "{p} · {n}명": "{p} · {n} accounts",
+    "선팔 후 {p} 이상 지난 사람만 보기": "Only people you followed {p} ago or more",
+    "팔로우 날짜가 없는 계정 {n}개는 기간 필터에서 빠져요.": "{n} accounts with no follow date are left out of the period filter.",
+    "D+는 팔로우 시작일부터 오늘까지 지난 날 수예요.": "Days count from the follow date to today.",
+    "{n}일 넘게 맞팔 안 한 사람이 없어요!": "Nobody has gone {n}+ days without following you back!",
+    "더 짧은 기간을 골라 보거나 ‘전체 보기’를 눌러 보세요.": "Pick a shorter period or tap “Show all”.",
+    "전체 보기": "Show all",
+    "복사함": "Copied",
+    "여기서 시작함": "Started here",
+    "이 목록은 모두 확인했어요! 처음부터 다시 하려면 위 ‘복사 표시 초기화’를 눌러 주세요.": "All done with this list! Tap “Reset copied” above to start over.",
+    "복사 표시 초기화": "Reset copied",
+    "복사 표시를 초기화했어요": "Cleared copied marks",
+  };
+
+  function tr(s, vars) {
+    var out = s;
+    if (LANG === 'en' && Object.prototype.hasOwnProperty.call(EN, s)) out = EN[s];
+    if (vars && out.indexOf('{') !== -1) {
+      out = out.replace(/\{(\w+)\}/g, function (m, k) { return (vars[k] !== undefined && vars[k] !== null) ? String(vars[k]) : m; });
+    }
+    return out;
+  }
+
+  /* Locale order (spec §3-3): saved mc1:locale > browser language > timezone > 'en'. */
+  function resolveLocale() {
+    var saved = lsGet(K_LOCALE);
+    if (saved && LOCALES[saved]) return { lang: saved, src: 'user' };
+    var raw = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    var l = String(raw).toLowerCase();
+    if (l.indexOf('ko') === 0) return { lang: 'ko', src: 'nav' };
+    if (l.indexOf('ja') === 0) return { lang: 'ja', src: 'nav' };
+    if (l.indexOf('es') === 0) return { lang: 'es', src: 'nav' };
+    if (l.indexOf('en') === 0) return { lang: 'en', src: 'nav' };
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (tz === 'Asia/Seoul') return { lang: 'ko', src: 'tz' };
+    if (tz === 'Asia/Tokyo') return { lang: 'ja', src: 'tz' };
+    if (/^(Europe\/Madrid|Atlantic\/Canary|America\/(Mexico_City|Monterrey|Cancun|Tijuana|Argentina|Bogota|Lima|Santiago|Caracas|Montevideo|Guatemala|Tegucigalpa|El_Salvador|Managua|Costa_Rica|Panama|La_Paz|Asuncion|Santo_Domingo|Puerto_Rico))$/.test(tz)) {
+      return { lang: 'es', src: 'tz' };
+    }
+    return { lang: 'en', src: 'default' };
+  }
+
+  /* ja/es are Phase 2 — until then they show English text and never turn on slots. */
+  function uiLangFor(loc) { return loc === 'ko' ? 'ko' : 'en'; }
+
+  function applyStaticI18n() {
+    document.documentElement.lang = LANG;
+    document.title = tr('맞팔체크');
+    var i, els = document.querySelectorAll('[data-i18n]');
+    for (i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (!e.hasAttribute('data-ko')) e.setAttribute('data-ko', e.innerHTML);
+      e.innerHTML = tr(e.getAttribute('data-ko'));
+    }
+    els = document.querySelectorAll('[data-i18n-aria]');
+    for (i = 0; i < els.length; i++) {
+      var a = els[i];
+      if (!a.hasAttribute('data-ko-aria')) a.setAttribute('data-ko-aria', a.getAttribute('aria-label') || '');
+      var txt = tr(a.getAttribute('data-ko-aria'));
+      a.setAttribute('aria-label', txt);
+      if (a.hasAttribute('title')) { if (!a.hasAttribute('data-ko-title')) a.setAttribute('data-ko-title', a.getAttribute('title')); a.setAttribute('title', tr(a.getAttribute('data-ko-title'))); }
+    }
+    els = document.querySelectorAll('[data-i18n-ph]');
+    for (i = 0; i < els.length; i++) {
+      var p = els[i];
+      if (!p.hasAttribute('data-ko-ph')) p.setAttribute('data-ko-ph', p.getAttribute('placeholder') || '');
+      var pt = tr(p.getAttribute('data-ko-ph'));
+      p.setAttribute('placeholder', pt);
+      p.setAttribute('aria-label', pt);
+    }
+    var lb = $('btnLang');
+    if (lb) {
+      lb.textContent = LANG === 'ko' ? 'EN' : '한국어';
+      lb.setAttribute('aria-label', LANG === 'ko' ? 'Language: 한국어 — switch to English' : 'Language: English — switch to 한국어');
+    }
+    var ss = $('sortSel');
+    if (ss) ss.value = state.sort;
+  }
+
+  function setLang(l) {
+    var prevLang = LANG;
+    LOCALE = (l === 'ko' || l === 'en' || l === 'ja' || l === 'es') ? l : 'en';
+    LANG = uiLangFor(LOCALE);
+    lsSet(K_LOCALE, LOCALE);
+    /* the untouched default account follows the UI language (user-renamed accounts never change) */
+    if (prevLang !== LANG) {
+      var def = accountById('acc_main');
+      if (def && (def.name === '내 계정' || def.name === 'My account')) {
+        def.name = LANG === 'ko' ? '내 계정' : 'My account';
+        lsSet(K_ACCOUNTS, JSON.stringify(state.accounts));
+      }
+    }
+    ADS_ENABLED = computeAdsEnabled();
+    closeSheet();
+    applyStaticI18n();
+    render();
+    toast(LANG === 'ko' ? '한국어로 바꿨어요' : 'Language: English');
+  }
+
+
+  var TAB_DEFS = [
+    { id: 'nofollow', label: '맞팔 안 함' },
+    { id: 'unfollow', label: '끊긴 사람' },
+    { id: 'newf',     label: '새 팔로워' },
+    { id: 'fans',     label: '팬' },
+    { id: 'mutual',   label: '맞팔' },
+    { id: 'exc',      label: '보관' }
+  ];
+
+  /* 14 steps verified one by one against a real Android export flow (2027-01-01) */
+  var GUIDE_STEPS = [
+    { h: '인스타 프로필 오른쪽 위 <b>☰</b> 누르기', d: '내 프로필 화면에서 시작해요.' },
+    { h: '<b>설정 및 활동</b> → <b>Meta 계정</b> 누르기', d: '화면 맨 위 ‘내 계정’ 아래에 있어요.' },
+    { h: '<b>내 정보 및 권한</b> 누르기', d: '‘Meta 계정’ 화면 중간쯤에 있어요.' },
+    { h: '<b>내 정보 내보내기</b> 누르기', d: '‘내 정보 및 권한’ 맨 위에 있어요.' },
+    { h: '파란 버튼 <b>[내보내기 만들기]</b> 누르기', d: '내보내기 목록의 파란 버튼이에요.' },
+    { h: '<b>프로필 선택</b> → <b>내 인스타 계정</b> 선택', d: '계정이 여러 개면 확인할 계정 1개를 꼭 고르세요!' },
+    { h: '<b>내보낼 위치 선택</b> → <b>기기로 내보내기</b>', d: '‘외부 서비스’ 말고 ‘기기로 내보내기’예요!' },
+    { h: '<b>내보내기 확인</b> → <b>정보 맞춤 설정</b>', d: '기본값 ‘사용 가능한 모든 정보’를 바꿀 거예요.' },
+    { h: '섹션마다 오른쪽 <b>[모두 지우기]</b> 누르기', d: '내 Instagram 활동·개인정보·연결 활동·기록된 정보·보안 및 로그인 정보·외부 앱·기본 설정·광고 정보 체크를 전부 해제해요.' },
+    { h: '<b>연결 활동</b> → <b>[팔로워 및 팔로잉]</b> 하나만 체크 → <b>[저장]</b>', d: '‘1 information type selected’가 표시되는지 확인해요!' },
+    { h: '<b>기간</b> 누르기 → <b>[전체 기간]</b> 선택 → <b>[저장]</b>', d: '기본값 ‘작년’을 꼭 ‘전체 기간’으로 바꿔요!' },
+    { h: '<b>형식</b> 누르기 → <b>[JSON]</b> 선택 → <b>[저장]</b>', d: '기본값 ‘HTML’을 꼭 ‘JSON’으로 바꿔요!' },
+    { h: '파란 버튼 <b>[내보내기 시작]</b> → <b>본인 비밀번호 재확인</b> → <b>[계속]</b>', d: '인스타 자체 보안 확인이에요. 맞팔체크에는 절대 저장되지 않아요.' },
+    { h: '<b>요청됨</b> 확인 → <b>알림 오면 4일 안에 다운로드</b> → <b>그대로 올리기</b>', w: '압축 풀지 마세요! 받은 ZIP 파일 그대로 바로 올리세요', d: '인스타 알림이 오면 4일 안에 받을 수 있어요. ‘다운로드’ 폴더에 저장돼요.' }
+  ];
+  var CHECK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+
+  var state = {
+    accounts: [],
+    currentId: null,
+    snaps: [],        // snapshots of current account, ascending by .at
+    exc: new Set(),   // usernames excluded in current account
+    copied: new Set(), // v1.3: usernames already handled via the 아이디 sheet (sorted to the bottom)
+    staged: null,     // partially uploaded lists for current account (sessionStorage)
+    tab: 'nofollow',
+    search: '',
+    sort: 'recent',   // v1.2: recent | az | short | long · v1.3: oldest
+    periodFilter: 'all', // v1.3: all | '7' | '30' | '90' — 맞팔 안 함 탭 전용, 저장하지 않음(세션)
+    limit: PAGE,
+    busy: false
+  };
+
+  var TAG_EN = {
+    '이번에 끊김': 'Lost this round',
+    '맞팔 해지': 'Unfollowed you',
+    '팔로워 이탈': 'Follower left',
+    '새 팔로워': 'New follower',
+    '맞팔': 'Mutual',
+    '맞팔 안 함': 'No follow-back',
+    '팬': 'Fan'
+  };
+  function tagText(t) { return LANG === 'en' ? (TAG_EN[t] || t) : t; }
+  function tabLabel(t) {
+    if (t.id === 'exc') return LANG === 'en' ? 'Archive' : '보관';
+    return tr(t.label);
+  }
+
+  var WD_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  var WD_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function fmtDateW(ms) {
+    var d = new Date(ms);
+    if (LANG === 'en') return MON_EN[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + ' (' + WD_EN[d.getDay()] + ')';
+    return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. (' + WD_KO[d.getDay()] + ')';
+  }
+
+  /* ---------------- small helpers ---------------- */
+
+  function $(id) { return document.getElementById(id); }
+
+  /* v1.4: 모션을 줄이는 설정(prefers-reduced-motion)이면 JS 부드러운 스크롤도 끈다 */
+  function prefersReducedMotion() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  function scrollBehavior() { return prefersReducedMotion() ? 'auto' : 'smooth'; }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtDT(ms) {
+    var d = new Date(ms);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function fmtDShort(ms) { var d = new Date(ms); if (LANG === 'en') return MON_EN[d.getMonth()] + ' ' + d.getDate(); return (d.getMonth() + 1) + '. ' + d.getDate() + '.'; }
+  function fmtDTSec(ms) {
+    var d = new Date(ms);
+    return fmtDT(ms) + ':' + pad2(d.getSeconds());
+  }
+  function fmtTS(sec) {
+    if (!sec) return '';
+    var d = new Date(sec * 1000);
+    /* v1.4: 좁은 화면에서도 한 줄로 서는 짧은 날짜 (2026.12.27) — .when은 nowrap */
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+
+  function normUser(u) {
+    var s = String(u == null ? '' : u).trim();
+    if (s.charAt(0) === '@') s = s.slice(1);
+    return s.toLowerCase();
+  }
+
+  function uid(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, v); return true; }
+    catch (e) { toast(tr('저장 공간이 부족해요. 지난 기록을 정리해 주세요.')); return false; }
+  }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function ssDel(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+  function jget(k, fallback) {
+    var r = lsGet(k);
+    if (r == null) return fallback;
+    try { return JSON.parse(r); } catch (e) { return fallback; }
+  }
+
+  function snapsKey(id) { return PREFIX + 'a:' + id + ':snaps'; }
+  function snapKey(id, sid) { return PREFIX + 'a:' + id + ':snap:' + sid; }
+  function excKey(id) { return PREFIX + 'a:' + id + ':exc'; }
+  function copiedKey(id) { return PREFIX + 'a:' + id + ':copied'; }
+  function stagedKey(id) { return PREFIX + 'staged:' + id; }
+
+  var toastTimer = null;
+  var toastActFn = null;
+  var searchTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    toastActFn = null;
+    t.classList.remove('has-act');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2800);
+  }
+  /* v1.4: 되돌리기(Undo) 토스트 — 5초 동안만 동작 버튼을 띄운다. 네이티브 confirm 없음. */
+  function toastAction(msg, label, fn, ms) {
+    var t = $('toast');
+    if (!t) return;
+    t.innerHTML = '<span class="toast-msg">' + esc(msg) + '</span>' +
+      '<button class="toast-act" type="button" id="toastAct">' + esc(label) + '</button>';
+    toastActFn = fn || null;
+    t.classList.add('show', 'has-act');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastActFn = null;
+      t.classList.remove('show', 'has-act');
+      t.textContent = '';
+    }, ms || 5000);
+  }
+
+  /* ---------------- accounts & storage ---------------- */
+
+  function accountById(id) {
+    var found = null;
+    state.accounts.forEach(function (a) { if (a.id === id) found = a; });
+    return found;
+  }
+  function curAccount() { return accountById(state.currentId) || state.accounts[0] || { id: '', name: tr('계정') }; }
+
+  function loadAccounts() {
+    var list = jget(K_ACCOUNTS, null);
+    if (!Array.isArray(list) || !list.length) {
+      list = [{ id: 'acc_main', name: tr('내 계정'), createdAt: Date.now() }];
+      lsSet(K_ACCOUNTS, JSON.stringify(list));
+      lsSet(K_SEED, SEED_VER);
+    } else if (lsGet(K_SEED) !== SEED_VER) {
+      /* v1.0 cleanup: an older build seeded a second, empty account beside acc_main.
+         Seeded ids were short fixed strings; an account the user adds gets a 16-char uid.
+         A legacy seeded account is dropped only while it is still empty — anything the
+         user actually uploaded on it is kept. */
+      list = list.filter(function (a) {
+        if (a.id === 'acc_main' || a.id === 'acc_demo' || String(a.id).length > 12) return true;
+        var ids = jget(snapsKey(a.id), []);
+        var exc = jget(excKey(a.id), []);
+        var cop = jget(copiedKey(a.id), []);
+        return (Array.isArray(ids) && ids.length > 0) || (Array.isArray(exc) && exc.length > 0) || (Array.isArray(cop) && cop.length > 0);
+      });
+      if (!list.length) list = [{ id: 'acc_main', name: tr('내 계정'), createdAt: Date.now() }];
+      lsSet(K_ACCOUNTS, JSON.stringify(list));
+      lsSet(K_SEED, SEED_VER);
+    }
+    state.accounts = list;
+    var cur = lsGet(K_CURRENT);
+    if (!cur || !accountById(cur)) { cur = list[0].id; lsSet(K_CURRENT, cur); }
+    switchAccount(cur, true);
+  }
+
+  function reloadCurrent() {
+    var id = state.currentId;
+    var ids = jget(snapsKey(id), []);
+    var snaps = [];
+    if (Array.isArray(ids)) {
+      ids.forEach(function (sid) {
+        var s = jget(snapKey(id, sid), null);
+        if (s && Array.isArray(s.followers) && Array.isArray(s.following)) snaps.push(s);
+      });
+    }
+    snaps.sort(function (a, b) { return a.at - b.at; });
+    state.snaps = snaps;
+    var exc = jget(excKey(id), []);
+    state.exc = new Set(Array.isArray(exc) ? exc : []);
+    var cop = jget(copiedKey(id), []);
+    state.copied = new Set(Array.isArray(cop) ? cop : []);
+  }
+
+  function switchAccount(id, initial) {
+    state.currentId = id;
+    lsSet(K_CURRENT, id);
+    reloadCurrent();
+    state.staged = null;
+    var st = ssGet(stagedKey(id));
+    if (st) { try { state.staged = JSON.parse(st); } catch (e) { state.staged = null; } }
+    state.search = '';
+    clearTimeout(searchTimer);
+    var si = $('searchInput'); if (si) si.value = '';
+    state.limit = PAGE;
+    state.tab = 'nofollow';
+    resetPeriod();
+    render();
+    var act = $('acctRow').querySelector('.chip.active');
+    if (act && act.scrollIntoView) { try { act.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+    if (!initial) toast(tr('‘{name}’ 계정으로 전환했어요', { name: curAccount().name }));
+  }
+
+  function saveSnapshot(accId, snap) {
+    var ids = jget(snapsKey(accId), []);
+    if (!Array.isArray(ids)) ids = [];
+    if (ids.indexOf(snap.id) < 0) ids.push(snap.id);
+    if (!lsSet(snapKey(accId, snap.id), JSON.stringify(snap))) return false;
+    if (!lsSet(snapsKey(accId), JSON.stringify(ids))) return false;
+    return true;
+  }
+
+  function setExc(user, on) {
+    if (on) state.exc.add(user); else state.exc.delete(user);
+    lsSet(excKey(state.currentId), JSON.stringify(Array.from(state.exc)));
+  }
+
+  /* v1.3: copied marks — an account-scoped set of handles already handled through the
+     아이디 sheet (mc1:a:<accountId>:copied). Persisted so a reload keeps the progress. */
+  function isCopiedUser(u) {
+    return !!state.copied && state.copied.has(normUser(u));
+  }
+  function firstCopiedUser(visibleRows) {
+    if (!state.copied || !state.copied.size) return '';
+    /* v1.4: state.copied 삽입 순서상 ‘지금 화면 목록(rows)에 남아 있는’ 가장 먼저 복사된 계정.
+       원래 첫 복사자가 보관·기간 필터·검색으로 빠져도 핀은 다음 후보로 이어진다. */
+    var inView = null;
+    if (visibleRows && visibleRows.length !== undefined) {
+      inView = {};
+      for (var i = 0; i < visibleRows.length; i++) inView[normUser(visibleRows[i].u)] = 1;
+    }
+    var it = state.copied.values();
+    for (var step = it.next(); !step.done; step = it.next()) {
+      var k = step.value;
+      if (!inView || inView[k]) return k;
+    }
+    return '';
+  }
+  function saveCopied() {
+    var arr = Array.from(state.copied);
+    if (arr.length) lsSet(copiedKey(state.currentId), JSON.stringify(arr));
+    else lsDel(copiedKey(state.currentId));
+  }
+  function markCopied(u) {
+    var k = normUser(u);
+    if (!k) return false;
+    if (state.copied.has(k)) return false;
+    state.copied.add(k);
+    saveCopied();
+    return true;
+  }
+  function uncopy(u) {
+    var k = normUser(u);
+    if (!k || !state.copied.has(k)) return false;
+    state.copied.delete(k);
+    saveCopied();
+    return true;
+  }
+  /* v1.4: 즉시 지우지 않는다 — 5초 ‘되돌리기’ 토스트로 실수 클릭을 건져 준다. */
+  function resetCopied() {
+    if (!state.copied || !state.copied.size) return;
+    var prev = Array.from(state.copied);
+    var acctId = state.currentId;
+    state.copied.clear();
+    lsDel(copiedKey(state.currentId));
+    refreshResults();
+    toastAction(tr('복사 표시를 초기화했어요'), tr('되돌리기'), function () {
+      if (state.currentId !== acctId) return;
+      state.copied = new Set(prev);
+      saveCopied();
+      refreshResults();
+      toast(tr('복사 표시를 되돌렸어요'));
+    }, 5000);
+  }
+
+  /* =========================================================
+     ZIP reader (central directory) + pure-JS inflate fallback
+     ========================================================= */
+
+  function bytesToStr(b) {
+    if (typeof TextDecoder !== 'undefined') { try { return new TextDecoder('utf-8').decode(b); } catch (e) {} }
+    var s = '';
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    try { return decodeURIComponent(escape(s)); } catch (e2) { return s; }
+  }
+
+  function readZipEntries(u8) {
+    var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    var eocd = -1;
+    var min = Math.max(0, u8.length - 22 - 65535);
+    for (var i = u8.length - 22; i >= min; i--) {
+      if (u8[i] === 0x50 && u8[i + 1] === 0x4b && u8[i + 2] === 0x05 && u8[i + 3] === 0x06) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error(tr('ZIP 파일이 아니에요.'));
+    var total = dv.getUint16(eocd + 10, true);
+    var off = dv.getUint32(eocd + 16, true);
+    if (total === 0xFFFF || off === 0xFFFFFFFF) throw new Error(tr('ZIP이 너무 커서 브라우저에서 열 수 없어요.'));
+    var out = [];
+    for (var n = 0; n < total; n++) {
+      if (off + 46 > u8.length || dv.getUint32(off, true) !== 0x02014b50) break;
+      var flags = dv.getUint16(off + 8, true);
+      var method = dv.getUint16(off + 10, true);
+      var csize = dv.getUint32(off + 20, true);
+      var usize = dv.getUint32(off + 24, true);
+      var nlen = dv.getUint16(off + 28, true);
+      var elen = dv.getUint16(off + 30, true);
+      var clen = dv.getUint16(off + 32, true);
+      var lho = dv.getUint32(off + 42, true);
+      var name = bytesToStr(u8.subarray(off + 46, off + 46 + nlen));
+      out.push({ name: name, method: method, csize: csize, usize: usize, lho: lho, flags: flags });
+      off += 46 + nlen + elen + clen;
+    }
+    return out;
+  }
+
+  async function readZipEntry(raw, e) {
+    var dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+    if (e.lho + 30 > raw.length || dv.getUint32(e.lho, true) !== 0x04034b50) throw new Error(tr('ZIP 파일이 손상됐어요.'));
+    var nlen = dv.getUint16(e.lho + 26, true);
+    var elen = dv.getUint16(e.lho + 28, true);
+    var start = e.lho + 30 + nlen + elen;
+    var comp = raw.subarray(start, start + e.csize);
+    if (e.method === 0) return comp;
+    if (e.method === 8) return await inflateRaw(comp);
+    throw new Error(tr('지원하지 않는 ZIP 압축 방식이에요 ({m}).', { m: e.method }));
+  }
+
+  async function inflateRaw(comp) {
+    if (typeof DecompressionStream === 'function') {
+      try {
+        var ds = new DecompressionStream('deflate-raw');
+        var stream = new Blob([comp]).stream().pipeThrough(ds);
+        var ab = await new Response(stream).arrayBuffer();
+        return new Uint8Array(ab);
+      } catch (err) { /* fall through to the pure-JS inflater */ }
+    }
+    return inflateRawJS(comp);
+  }
+
+  /* raw DEFLATE (RFC 1951) decoder, small and dependency-free */
+  function zbErr() { return tr('ZIP 압축 데이터가 손상됐어요.'); }
+  function inflateRawJS(src) {
+    var pos = 0, bitBuf = 0, bitCnt = 0;
+    var outBuf = new Uint8Array(Math.max(1024, src.length * 3));
+    var outLen = 0;
+    var LBASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+    var LEXT = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+    var DBASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+    var DEXT = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+    var CLORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+
+    function ensure(n) {
+      if (outLen + n > outBuf.length) {
+        var nb = new Uint8Array(Math.max(outBuf.length * 2, outLen + n + 64));
+        nb.set(outBuf.subarray(0, outLen));
+        outBuf = nb;
+      }
+    }
+    function bit() {
+      if (bitCnt === 0) {
+        if (pos >= src.length) throw new Error(zbErr());
+        bitBuf = src[pos++]; bitCnt = 8;
+      }
+      var b = bitBuf & 1; bitBuf >>= 1; bitCnt--;
+      return b;
+    }
+    function bits(n) { var v = 0; for (var i = 0; i < n; i++) v |= bit() << i; return v; }
+    function buildHuff(lens) {
+      var count = new Array(16).fill(0), i;
+      for (i = 0; i < lens.length; i++) count[lens[i]]++;
+      count[0] = 0;
+      var offs = new Array(16).fill(0);
+      for (i = 1; i <= 15; i++) offs[i] = offs[i - 1] + count[i - 1];
+      var syms = new Array(lens.length);
+      for (i = 0; i < lens.length; i++) if (lens[i]) syms[offs[lens[i]]++] = i;
+      return { count: count, syms: syms };
+    }
+    function decode(h) {
+      var code = 0, first = 0, index = 0;
+      for (var len = 1; len <= 15; len++) {
+        code |= bit();
+        var c = h.count[len];
+        if (code - c < first) return h.syms[index + (code - first)];
+        index += c; first = (first + c) << 1; code <<= 1;
+      }
+      throw new Error(zbErr() + ' (Huffman)');
+    }
+    function inflateBlock(litH, distH) {
+      for (;;) {
+        var sym = decode(litH);
+        if (sym < 256) { ensure(1); outBuf[outLen++] = sym; }
+        else if (sym === 256) { return; }
+        else {
+          var li = sym - 257;
+          if (li >= 29) throw new Error(zbErr() + ' (length)');
+          var len = LBASE[li] + bits(LEXT[li]);
+          var di = decode(distH);
+          if (di >= 30) throw new Error(zbErr() + ' (distance)');
+          var dist = DBASE[di] + bits(DEXT[di]);
+          if (dist > outLen) throw new Error(zbErr() + ' (distance past start)');
+          ensure(len);
+          for (var k = 0; k < len; k++) { outBuf[outLen] = outBuf[outLen - dist]; outLen++; }
+        }
+      }
+    }
+
+    var last = 0;
+    do {
+      last = bits(1);
+      var btype = bits(2);
+      if (btype === 0) {
+        bitCnt = 0; bitBuf = 0;
+        if (pos + 4 > src.length) throw new Error(zbErr());
+        var len = src[pos] | (src[pos + 1] << 8);
+        pos += 4;
+        if (pos + len > src.length) throw new Error(zbErr());
+        ensure(len);
+        outBuf.set(src.subarray(pos, pos + len), outLen);
+        outLen += len; pos += len;
+      } else if (btype === 1) {
+        var litLens = new Array(288), i;
+        for (i = 0; i < 144; i++) litLens[i] = 8;
+        for (i = 144; i < 256; i++) litLens[i] = 9;
+        for (i = 256; i < 280; i++) litLens[i] = 7;
+        for (i = 280; i < 288; i++) litLens[i] = 8;
+        var distLens = new Array(30);
+        for (i = 0; i < 30; i++) distLens[i] = 5;
+        inflateBlock(buildHuff(litLens), buildHuff(distLens));
+      } else if (btype === 2) {
+        var hlit = bits(5) + 257;
+        var hdist = bits(5) + 1;
+        var hclen = bits(4) + 4;
+        var clLens = new Array(19).fill(0);
+        for (var c = 0; c < hclen; c++) clLens[CLORDER[c]] = bits(3);
+        var clH = buildHuff(clLens);
+        var lens = [];
+        while (lens.length < hlit + hdist) {
+          var s = decode(clH);
+          if (s < 16) lens.push(s);
+          else if (s === 16) { var prev = lens[lens.length - 1]; var rep = 3 + bits(2); while (rep--) lens.push(prev); }
+          else if (s === 17) { var rep2 = 3 + bits(3); while (rep2--) lens.push(0); }
+          else { var rep3 = 11 + bits(7); while (rep3--) lens.push(0); }
+        }
+        inflateBlock(buildHuff(lens.slice(0, hlit)), buildHuff(lens.slice(hlit, hlit + hdist)));
+      } else {
+        throw new Error(zbErr() + ' (block)');
+      }
+    } while (!last);
+
+    return outBuf.slice(0, outLen);
+  }
+
+  /* =========================================================
+     Instagram export JSON readers
+     ========================================================= */
+
+  function safeParse(txt) {
+    if (typeof txt !== 'string') return null;
+    var t = txt.replace(/^\uFEFF/, '').trim();
+    if (!t) return null;
+    try { return JSON.parse(t); } catch (e) { return null; }
+  }
+
+  /* real Instagram usernames are letters, digits, dots and underscores */
+  function cleanUser(v) {
+    if (typeof v !== 'string') return '';
+    var u = normUser(v);
+    if (!u || u.length > 40 || !/^[a-z0-9._]+$/.test(u)) return '';
+    return u;
+  }
+
+  var IG_RESERVED = { p: 1, reel: 1, reels: 1, tv: 1, stories: 1, explore: 1, direct: 1, accounts: 1, about: 1, developer: 1, legal: 1, web: 1, instagram: 1, _u: 1 };
+
+  /* username from https://www.instagram.com/_u/<user> or https://www.instagram.com/<user> */
+  function userFromHref(href) {
+    if (typeof href !== 'string') return '';
+    var m = href.match(/instagram\.com\/(?:_u\/)?([A-Za-z0-9._]+)/i);
+    if (!m) return '';
+    var u = cleanUser(m[1]);
+    if (!u || IG_RESERVED[u]) return '';
+    return u;
+  }
+
+  function extractUsers(node, out) {
+    if (node == null) return;
+    if (Array.isArray(node)) { for (var i = 0; i < node.length; i++) extractUsers(node[i], out); return; }
+    if (typeof node !== 'object') return;
+    if (Array.isArray(node.string_list_data)) {
+      var pushed = 0;
+      for (var j = 0; j < node.string_list_data.length; j++) {
+        var it = node.string_list_data[j];
+        var u = '', ts = 0;
+        if (typeof it === 'string') {
+          u = cleanUser(it);
+        } else if (it && typeof it === 'object') {
+          ts = Number(it.timestamp) || 0;
+          /* 2025/2026 exports put the username in node.title and it.href only — no it.value */
+          u = cleanUser(it.value) || cleanUser(it.username) || cleanUser(node.title) || userFromHref(it.href);
+        }
+        if (u) { out.push({ u: u, ts: ts }); pushed++; }
+      }
+      /* node.title with an empty string_list_data array still names a real account */
+      if (!pushed && typeof node.title === 'string') {
+        var tu = cleanUser(node.title);
+        if (tu) out.push({ u: tu, ts: 0 });
+      }
+    } else if (typeof node.value === 'string' && typeof node.href === 'string' && /instagram\.com/i.test(node.href)) {
+      var s4 = cleanUser(node.value);
+      if (s4) out.push({ u: s4, ts: Number(node.timestamp) || 0 });
+    } else if (typeof node.title === 'string' && typeof node.href === 'string' && /instagram\.com/i.test(node.href)) {
+      var s5 = cleanUser(node.title) || userFromHref(node.href);
+      if (s5) out.push({ u: s5, ts: Number(node.timestamp) || 0 });
+    }
+    for (var k in node) {
+      if (!Object.prototype.hasOwnProperty.call(node, k) || k === 'string_list_data') continue;
+      var v = node[k];
+      if (v && typeof v === 'object') extractUsers(v, out);
+    }
+  }
+
+  function isExcludedExportBase(base) {
+    return /follow_requests|pending|blocked|close_friends|hide|restricted|recently_unfollowed|hashtags|profiles_you/.test(base);
+  }
+  function isFollowersBase(base) { return /^followers(?:_\d+)?\.json$/i.test(base); }
+  function isFollowingBase(base) { return /^following(?:_\d+)?\.json$/i.test(base); }
+  function byEntryName(a, b) {
+    var na = a.name.split('/').pop(), nb = b.name.split('/').pop();
+    return na.localeCompare(nb, undefined, { numeric: true });
+  }
+
+  async function readZipLists(u8) {
+    var entries = readZipEntries(u8);
+    var fStrict = [], gStrict = [], fLoose = [], gLoose = [], sawFollowerHtml = false;
+    entries.forEach(function (e) {
+      if (/\/$/.test(e.name)) return;
+      var low = e.name.toLowerCase();
+      var base = low.split('/').pop();
+      var inFF = /(^|\/)followers_and_following\//.test(low);
+      if (/\.json$/.test(base)) {
+        if (isExcludedExportBase(base)) return;               /* following_hashtags.json etc. never pollute */
+        if (isFollowersBase(base)) fStrict.push({ e: e, inFF: inFF });
+        else if (isFollowingBase(base)) gStrict.push({ e: e, inFF: inFF });
+        else if (/follower/.test(base) && !/following/.test(base)) fLoose.push({ e: e, inFF: inFF });
+        else if (/following/.test(base)) gLoose.push({ e: e, inFF: inFF });
+      } else if (/\.html?$/.test(base) && /follower/.test(base)) {
+        sawFollowerHtml = true;
+      }
+    });
+    function pick(strict, loose) {
+      var pool = strict.length ? strict : loose;
+      if (!pool.length) return [];
+      var ff = pool.filter(function (x) { return x.inFF; });
+      return (ff.length ? ff : pool).map(function (x) { return x.e; }).sort(byEntryName);
+    }
+    var fEntries = pick(fStrict, fLoose);
+    var gEntries = pick(gStrict, gLoose);
+    if (!fEntries.length && !gEntries.length) {
+      if (sawFollowerHtml) throw new Error(tr('이 ZIP에는 HTML로 들어 있어요. 내보내기 만들 때 형식을 "JSON"으로 선택해 주세요.'));
+      throw new Error(tr('ZIP 안에 followers_*.json / following.json이 없어요. 내보내기 항목에서 "팔로워 및 팔로잉"을 체크했는지 확인해 주세요.'));
+    }
+    var td = new TextDecoder('utf-8');
+    var out = { followers: [], following: [] };
+    var i;
+    for (i = 0; i < fEntries.length; i++) {
+      var fobj = safeParse(td.decode(await readZipEntry(u8, fEntries[i])));
+      if (fobj != null) extractUsers(fobj, out.followers);
+    }
+    for (i = 0; i < gEntries.length; i++) {
+      var gobj = safeParse(td.decode(await readZipEntry(u8, gEntries[i])));
+      if (gobj != null) extractUsers(gobj, out.following);
+    }
+    return out;
+  }
+
+  function classifyJson(base, obj) {
+    var b = String(base || '').toLowerCase();
+    if (isFollowersBase(b) || (/follower/.test(b) && !/following/.test(b) && !isExcludedExportBase(b))) return 'followers';
+    if (isFollowingBase(b) || (/following/.test(b) && !isExcludedExportBase(b))) return 'following';
+    if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+      if (obj.relationships_following) return 'following';
+      if (obj.relationships_followers) return 'followers';
+    }
+    var staged = state.staged || {};
+    return staged.followers ? 'following' : 'followers';
+  }
+
+  function putSide(got, side, entries) {
+    var names = [], seen = {}, tsmap = side === 'following' ? got.gts : got.fts;
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (!e || !e.u || seen[e.u]) continue;
+      seen[e.u] = 1;
+      names.push(e.u);
+      if (e.ts && !tsmap[e.u]) tsmap[e.u] = e.ts;
+    }
+    names.sort();
+    if (side === 'followers') got.followers = names; else got.following = names;
+  }
+
+  async function processFiles(files) {
+    if (state.busy) return;
+    state.busy = true;
+    var accId = state.currentId;
+    try {
+      var got = {
+        followers: state.staged && state.staged.followers ? state.staged.followers.slice() : null,
+        following: state.staged && state.staged.following ? state.staged.following.slice() : null,
+        gts: Object.assign({}, (state.staged && state.staged.gts) || {}),
+        fts: Object.assign({}, (state.staged && state.staged.fts) || {})
+      };
+      var problems = [];
+      for (var i = 0; i < files.length; i++) {
+        var f = files[i];
+        var nm = (f.name || '').toLowerCase();
+        try {
+          if (/\.zip$/.test(nm) || f.type === 'application/zip' || f.type === 'application/x-zip-compressed') {
+            var buf = await f.arrayBuffer();
+            var z = await readZipLists(new Uint8Array(buf));
+            var any = false;
+            if (z.followers && z.followers.length) { putSide(got, 'followers', z.followers); any = true; }
+            if (z.following && z.following.length) { putSide(got, 'following', z.following); any = true; }
+            if (!any) problems.push(tr('ZIP에서 팔로워·팔로잉 목록을 찾지 못했어요.'));
+          } else if (/\.json$/.test(nm) || f.type === 'application/json') {
+            var obj = safeParse(await f.text());
+            if (obj == null) { problems.push(tr('{file} 파일을 JSON으로 읽지 못했어요.', { file: f.name })); continue; }
+            var entries = [];
+            extractUsers(obj, entries);
+            if (!entries.length) { problems.push(tr('{file} 안에서 팔로워 목록을 찾지 못했어요.', { file: f.name })); continue; }
+            var side = classifyJson(nm, obj);
+            putSide(got, side, entries);
+          } else {
+            problems.push(tr('{file} — ZIP 또는 JSON 파일만 올릴 수 있어요.', { file: f.name || tr('파일') }));
+          }
+        } catch (err) {
+          problems.push((err && err.message) ? err.message : tr('{file}을(를) 읽지 못했어요.', { file: f.name || tr('파일') }));
+        }
+      }
+
+      if (got.followers && got.following) {
+        state.staged = null; ssDel(stagedKey(accId));
+        commitSnapshot(got);
+      } else if (got.followers || got.following) {
+        state.staged = got;
+        ssSet(stagedKey(accId), JSON.stringify(got));
+        render();
+        if (problems.length) toast(problems[0]);
+        else if (got.followers) toast(tr('팔로워 {n}명 확인 — ‘팔로잉’ 파일도 함께 올려 주세요', { n: got.followers.length }));
+        else toast(tr('팔로잉 {n}명 확인 — ‘팔로워’ 파일도 함께 올려 주세요', { n: got.following.length }));
+      } else {
+        state.staged = null; ssDel(stagedKey(accId));
+        render();
+        toast(problems[0] || tr('팔로워·팔로잉 목록을 찾지 못했어요. 인스타 공식 내보내기 ZIP인지 확인해 주세요.'));
+      }
+    } catch (err) {
+      toast((err && err.message) ? err.message : tr('파일을 읽지 못했어요.'));
+    } finally {
+      state.busy = false;
+    }
+  }
+
+  function sameList(a, b) {
+    if (!a || !b || a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+  }
+
+  function commitSnapshot(got) {
+    var accId = state.currentId;
+    var at = Date.now();
+    var sid = 's' + at.toString(36) + Math.random().toString(36).slice(2, 5);
+    var snap = { id: sid, at: at, followers: got.followers.slice(), following: got.following.slice(), gts: got.gts || {}, fts: got.fts || {} };
+    var hadPrev = state.snaps.length > 0;
+    if (hadPrev) {
+      var lastSnap = state.snaps[state.snaps.length - 1];
+      if (sameList(lastSnap.followers, snap.followers) && sameList(lastSnap.following, snap.following)) {
+        render();
+        toast(tr('최근 기록과 내용이 똑같아요 — 새로 저장하지 않았어요'));
+        return;
+      }
+    }
+    if (!saveSnapshot(accId, snap)) return;
+    reloadCurrent();
+    var A = analyze(state.snaps);
+    if (hadPrev && A) {
+      var un = A.lists.unfollow.length, nf = A.lists.newf.length;
+      state.tab = un > 0 ? 'unfollow' : (nf > 0 ? 'newf' : 'nofollow');
+      toast(tr('저장 완료! 이전 기록과 비교했어요 — 끊긴 사람 {un} · 새 팔로워 {nf}', { un: un, nf: nf }));
+    } else {
+      state.tab = 'nofollow';
+      toast(tr('오늘 기록을 저장했어요 · 팔로워 {f} · 팔로잉 {g}', { f: snap.followers.length, g: snap.following.length }));
+    }
+    state.limit = PAGE;
+    resetPeriod();
+    render();
+  }
+
+  /* =========================================================
+     Demo data
+     ========================================================= */
+
+  function subsetTs(map, list) {
+    var out = {};
+    list.forEach(function (u) { if (map[u]) out[u] = map[u]; });
+    return out;
+  }
+
+  function buildDemo() {
+    var mutual = ['jisung_photo', 'hayoon.daily', 'minjae_lee91', 'seoul_walker', 'coffee_notes_kr', 'yuna.kim', 'taewoo_jung', 'haneul_studio', 'dohyun_park', 'sohee.choi', 'youngmin_k', 'jihoon.han', 'eunbi_style', 'jun_seo_photo', 'mirae_design', 'hyunwoo_kim', 'boyoung_j', 'sungmin_choi', 'dayeon.park', 'kwon_hyuk', 'nayeon_kr', 'seungwoo_choi'];
+    var fans = ['fan_growth_lab', 'sunny_yeon', 'ulsan_foodie', 'mr.kim_tips', 'hanbit_media'];
+    var nofb = ['daehan_tax_lab', 'busan_realestate', 'daily_pick_official', 'photo_mag_kr', 'weekly_insta', 'creator_news_kr', 'running_club_seoul', 'dad_life_story'];
+    var brands = ['starbucks_kr', 'oliveyoung_official', 'nike', 'gmarket_official', 'coupang', 'samsung_kr', 'cu_official', 'baemin_official'];
+
+    var prevF = mutual.concat(fans);
+    var prevG = mutual.concat(nofb, brands);
+
+    var unfMutual = ['taewoo_jung', 'eunbi_style'];
+    var unfFan = ['ulsan_foodie'];
+    var newFans = ['seoul_hiker', 'brand_new_fan'];
+    var newFollow = ['new_creator_kim'];
+
+    var latestF = prevF.filter(function (u) { return unfMutual.indexOf(u) < 0 && unfFan.indexOf(u) < 0; }).concat(newFans);
+    var latestG = prevG.concat(newFollow);
+
+    /* v1.3: 선팔 날짜(gts)는 오늘을 기준으로 만든다 — 방금 받은 실제 파일처럼 보이도록.
+       맞팔 안 함 13명 분포: 전체 13 / 7일+ 11 / 30일+ 8 / 90일+ 4
+       (기록 날짜 prevAt·latestAt은 v1.2 그대로 둔다.) */
+    var nowMs = Date.now();
+    function agoTs(days, hh, mm) {
+      var d = new Date(nowMs);
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - days);
+      d.setHours(hh || 12, mm || 0, 0, 0);
+      return Math.round(d.getTime() / 1000);
+    }
+    var nofDays = {
+      daehan_tax_lab: 6, busan_realestate: 5, daily_pick_official: 9, photo_mag_kr: 19, weekly_insta: 24,
+      creator_news_kr: 34, running_club_seoul: 52, dad_life_story: 66, gmarket_official: 70,
+      baemin_official: 101, new_creator_kim: 104, taewoo_jung: 140, eunbi_style: 210
+    };
+    var gts = {}, fts = {};
+    prevG.forEach(function (u, i) {
+      if (Object.prototype.hasOwnProperty.call(nofDays, u)) gts[u] = agoTs(nofDays[u], 10 + (i % 8), (i * 11) % 60);
+      else gts[u] = agoTs(45 + i * 15, 12, 0);   /* 맞팔·숨긴 브랜드: 선팔 순서를 그대로 유지 */
+    });
+    gts['new_creator_kim'] = agoTs(nofDays['new_creator_kim'], 20, 10);
+    prevF.forEach(function (u, i) { fts[u] = agoTs(18 + i * 9, 10, 0); });
+    fts['seoul_hiker'] = agoTs(6, 21, 4);
+    fts['brand_new_fan'] = agoTs(5, 8, 30);
+
+    var prevAt = new Date(2026, 11, 10, 9, 12).getTime();
+    var latestAt = new Date(2026, 11, 28, 9, 40).getTime();
+    var prev = { id: 'demo_prev', at: prevAt, followers: prevF.slice().sort(), following: prevG.slice().sort(), gts: subsetTs(gts, prevG), fts: subsetTs(fts, prevF) };
+    var latest = { id: 'demo_latest', at: latestAt, followers: latestF.slice().sort(), following: latestG.slice().sort(), gts: subsetTs(gts, latestG), fts: subsetTs(fts, latestF) };
+    var exc = ['starbucks_kr', 'oliveyoung_official', 'nike', 'coupang', 'samsung_kr', 'cu_official'];
+    return { prev: prev, latest: latest, exc: exc };
+  }
+
+  function loadDemo() {
+    var demoId = 'acc_demo';
+    var acc = accountById(demoId);
+    if (!acc) {
+      acc = { id: demoId, name: tr('샘플 체험'), demo: true, createdAt: Date.now() };
+      state.accounts.push(acc);
+      lsSet(K_ACCOUNTS, JSON.stringify(state.accounts));
+    }
+    var existing = jget(snapsKey(demoId), []);
+    if (!Array.isArray(existing) || existing.length !== 2) {
+      var d = buildDemo();
+      (Array.isArray(existing) ? existing : []).forEach(function (sid) { lsDel(snapKey(demoId, sid)); });
+      lsSet(snapKey(demoId, d.prev.id), JSON.stringify(d.prev));
+      lsSet(snapKey(demoId, d.latest.id), JSON.stringify(d.latest));
+      lsSet(snapsKey(demoId), JSON.stringify([d.prev.id, d.latest.id]));
+      lsSet(excKey(demoId), JSON.stringify(d.exc));
+    }
+    state.currentId = demoId; lsSet(K_CURRENT, demoId);
+    reloadCurrent();
+    state.staged = null;
+    state.search = '';
+    clearTimeout(searchTimer);
+    var si = $('searchInput'); if (si) si.value = '';
+    state.limit = PAGE;
+    state.tab = 'unfollow';
+    resetPeriod();
+    render();
+    var act = $('acctRow').querySelector('.chip.active');
+    if (act && act.scrollIntoView) { try { act.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+    toast(tr('샘플 기록 2개를 불러왔어요 — 자유롭게 눌러 보세요'));
+  }
+
+  /* =========================================================
+     Analysis
+     ========================================================= */
+
+  function cmpName(a, b) { return a.u < b.u ? -1 : a.u > b.u ? 1 : 0; }
+  function cmpTsName(a, b) { return (b.ts - a.ts) || cmpName(a, b); }
+
+  /* =========================================================
+     v1.3 — 선팔 경과기간 필터
+     기준은 ‘오늘’(이 기기의 오늘 날짜)이다. following.json의
+     팔로우 시작 timestamp(Unix 초)부터 오늘까지 지난 날짜 수로 센다.
+     예: 어제 팔로우 → D+1, 오늘 팔로우 → 오늘(D+0).
+     ========================================================= */
+  var PERIOD_OPTS = [
+    { id: 'all', label: '전체', min: 0 },
+    { id: '7',   label: '7일+',  min: 7 },
+    { id: '30',  label: '30일+', min: 30 },
+    { id: '90',  label: '90일+', min: 90 }
+  ];
+  function periodDef(id) {
+    for (var i = 0; i < PERIOD_OPTS.length; i++) if (PERIOD_OPTS[i].id === id) return PERIOD_OPTS[i];
+    return PERIOD_OPTS[0];
+  }
+  function periodMin(id) { return periodDef(id).min; }
+  /* timestamp is Unix seconds in Instagram exports; tolerate milliseconds too */
+  function tsToMs(ts) {
+    var n = Number(ts) || 0;
+    if (n <= 0) return 0;
+    return n > 1e11 ? n : n * 1000;
+  }
+  function dayStartMs(ms) { var d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  /* days between the follow date and today (local calendar days); -1 when there is no date */
+  function elapsedDays(ts) {
+    var ms = tsToMs(ts);
+    if (!ms) return -1;
+    var diff = Math.round((dayStartMs(Date.now()) - dayStartMs(ms)) / 86400000);
+    return diff < 0 ? 0 : diff; /* clock skew / future date → treat as today */
+  }
+  function dLabel(d) {
+    if (d === 0) return tr('오늘');
+    return LANG === 'en' ? (d + 'd') : ('D+' + d);
+  }
+  function periodBase(A) {
+    return (A.lists.nofollow || []).filter(function (r) { return !state.exc.has(r.u); });
+  }
+  function periodCounts(A) {
+    var base = periodBase(A);
+    var out = { all: base.length, '7': 0, '30': 0, '90': 0, noTs: 0 };
+    for (var i = 0; i < base.length; i++) {
+      var d = elapsedDays(base[i].ts);
+      if (d < 0) { out.noTs++; continue; }
+      if (d >= 7) out['7']++;
+      if (d >= 30) out['30']++;
+      if (d >= 90) out['90']++;
+    }
+    return out;
+  }
+  function periodBarHTML(A) {
+    var c = periodCounts(A);
+    var h = '<div class="period-scroll" role="group" aria-label="' + esc(tr('선팔 경과기간')) + '">';
+    PERIOD_OPTS.forEach(function (o) {
+      var lab = tr(o.label);
+      var on = state.periodFilter === o.id;
+      var tip = o.id === 'all' ? '' : ' title="' + esc(tr('선팔 후 {p} 이상 지난 사람만 보기', { p: lab })) + '"';
+      h += '<button class="pchip' + (on ? ' active' : '') + '" type="button" data-period="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') +
+        '" aria-label="' + esc(tr('{p} · {n}명', { p: lab, n: c[o.id] })) + '"' + tip + '>' +
+        esc(lab) + ' <span class="pcnt">' + c[o.id] + '</span></button>';
+    });
+    h += '</div>';
+    /* 오늘 기준 설명: D+ = 팔로우 시작일부터 오늘까지 지난 날 수 */
+    h += '<p class="periodhint">' + esc(tr('D+는 팔로우 시작일부터 오늘까지 지난 날 수예요.')) + '</p>';
+    if (c.noTs > 0) h += '<p class="periodnote">' + esc(tr('팔로우 날짜가 없는 계정 {n}개는 기간 필터에서 빠져요.', { n: c.noTs })) + '</p>';
+    return h;
+  }
+  function resetPeriod() { state.periodFilter = 'all'; }
+  function setPeriod(p) {
+    var next = periodDef(p).id; /* unknown value → 'all' */
+    if (state.periodFilter === next) return;
+    var hadFocus = !!(document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('pchip'));
+    state.periodFilter = next;
+    state.limit = PAGE;
+    renderResults(analyze(state.snaps));
+    var bar = $('periodBar');
+    var act = bar ? bar.querySelector('.pchip.active') : null;
+    if (act && act.scrollIntoView) { try { act.scrollIntoView({ inline: 'center', block: 'nearest', behavior: scrollBehavior() }); } catch (e) {} }
+    if (hadFocus && act && act.focus) { try { act.focus({ preventScroll: true }); } catch (e2) {} }
+  }
+
+  function analyze(snaps) {
+    if (!snaps || !snaps.length) return null;
+    var latest = snaps[snaps.length - 1];
+    var prev = snaps.length > 1 ? snaps[snaps.length - 2] : null;
+    var F = new Set(latest.followers), G = new Set(latest.following);
+    var PF = prev ? new Set(prev.followers) : null;
+    var PG = prev ? new Set(prev.following) : null;
+    var gts = latest.gts || {}, fts = latest.fts || {};
+
+    var nofollow = [];
+    G.forEach(function (u) {
+      if (F.has(u)) return;
+      nofollow.push({ u: u, tag: (PF && PF.has(u)) ? '이번에 끊김' : '', ts: gts[u] || 0, tsLabel: gts[u] ? tr('팔로우 시작 {d}', { d: fmtTS(gts[u]) }) : '' });
+    });
+    nofollow.sort(cmpTsName);
+
+    var fans = [];
+    F.forEach(function (u) {
+      if (G.has(u)) return;
+      fans.push({ u: u, tag: (PF && !PF.has(u)) ? '새 팔로워' : '', ts: fts[u] || 0, tsLabel: fts[u] ? tr('팔로우한 날 {d}', { d: fmtTS(fts[u]) }) : '' });
+    });
+    fans.sort(cmpTsName);
+
+    var mutual = [];
+    F.forEach(function (u) {
+      if (!G.has(u)) return;
+      mutual.push({ u: u, tag: '', ts: gts[u] || 0, tsLabel: gts[u] ? tr('팔로우 시작 {d}', { d: fmtTS(gts[u]) }) : '' });
+    });
+    mutual.sort(cmpName);
+
+    var unfollowed = [], newf = [];
+    if (prev) {
+      PF.forEach(function (u) {
+        if (F.has(u)) return;
+        unfollowed.push({ u: u, tag: (PG && PG.has(u)) ? '맞팔 해지' : '팔로워 이탈', ts: 0, tsLabel: '' });
+      });
+      unfollowed.sort(function (a, b) {
+        var ta = a.tag === '맞팔 해지' ? 0 : 1, tb = b.tag === '맞팔 해지' ? 0 : 1;
+        return (ta - tb) || cmpName(a, b);
+      });
+      F.forEach(function (u) {
+        if (PF.has(u)) return;
+        newf.push({ u: u, tag: '', ts: fts[u] || 0, tsLabel: fts[u] ? tr('팔로우한 날 {d}', { d: fmtTS(fts[u]) }) : '' });
+      });
+      newf.sort(cmpTsName);
+    }
+
+    var excRows = [];
+    state.exc.forEach(function (u) {
+      if (F.has(u) && G.has(u)) excRows.push({ u: u, tag: '맞팔', ts: 0, tsLabel: '' });
+      else if (G.has(u)) excRows.push({ u: u, tag: '맞팔 안 함', ts: gts[u] || 0, tsLabel: gts[u] ? tr('팔로우 시작 {d}', { d: fmtTS(gts[u]) }) : '' });
+      else if (F.has(u)) excRows.push({ u: u, tag: '팬', ts: 0, tsLabel: '' });
+      else if (PG && PG.has(u)) excRows.push({ u: u, tag: '맞팔 해지', ts: 0, tsLabel: '' });
+    });
+    excRows.sort(cmpName);
+
+    return {
+      latest: latest, prev: prev,
+      F: F, G: G, PF: PF, PG: PG,
+      hasPrev: !!prev,
+      lists: { nofollow: nofollow, unfollow: unfollowed, newf: newf, fans: fans, mutual: mutual },
+      excRows: excRows,
+      deltas: prev ? { followers: latest.followers.length - prev.followers.length, following: latest.following.length - prev.following.length } : null
+    };
+  }
+
+  function sortRows(rows) {
+    var s = state.sort;
+    if (s === 'recent') return rows;
+    var out = rows.slice();
+    function byName(a, b) { return a.u < b.u ? -1 : a.u > b.u ? 1 : 0; }
+    if (s === 'az') out.sort(byName);
+    else if (s === 'short') out.sort(function (a, b) { return (a.u.length - b.u.length) || byName(a, b); });
+    else if (s === 'long') out.sort(function (a, b) { return (b.u.length - a.u.length) || byName(a, b); });
+    else if (s === 'oldest') out.sort(function (a, b) {
+      /* v1.3: 오래된 선팔순 — timestamp 오름차순, 날짜 없는 항목은 맨 뒤 */
+      var ta = tsToMs(a.ts) || Infinity, tb = tsToMs(b.ts) || Infinity;
+      if (ta !== tb) return ta < tb ? -1 : 1;
+      return byName(a, b);
+    });
+    return out;
+  }
+
+  function rowsForTab(A, tab) {
+    if (!A) return [];
+    var out;
+    if (tab === 'exc') out = A.excRows.slice();
+    else out = (A.lists[tab] || []).filter(function (r) { return !state.exc.has(r.u); });
+    if (tab === 'nofollow') {
+      var minD = periodMin(state.periodFilter);
+      if (minD > 0) out = out.filter(function (r) { var dd = elapsedDays(r.ts); return dd >= minD; });
+    }
+    var q = state.search.trim().toLowerCase();
+    if (q) out = out.filter(function (r) { return r.u.indexOf(q) !== -1; });
+    var sorted = sortRows(out);
+    /* v1.3: copied handles always sink below the untouched ones, whatever sort is chosen.
+       Copied rows keep the chosen sort among themselves. Hidden tab is left as is. */
+    if (tab !== 'exc' && state.copied && state.copied.size) {
+      var fresh = [], done = [];
+      for (var i = 0; i < sorted.length; i++) {
+        if (isCopiedUser(sorted[i].u)) done.push(sorted[i]);
+        else fresh.push(sorted[i]);
+      }
+      return fresh.concat(done);
+    }
+    return sorted;
+  }
+
+  function tabCount(A, tabId) {
+    if (!A) return 0;
+    if (tabId === 'exc') return A.excRows.length;
+    var list = A.lists[tabId];
+    if (!list) return 0;
+    return list.filter(function (r) { return !state.exc.has(r.u); }).length;
+  }
+
+  /* =========================================================
+     Rendering
+     ========================================================= */
+
+  function render() {
+    var A = analyze(state.snaps);
+    renderAccounts();
+    renderSnapPanel(A);
+    renderResults(A);
+    mountBottomSlim();
+  }
+
+  /* v1.4: 복사 표시·목록 주변만 가볍게 다시 그린다(계정 칩·기록 카드 재렌더 없이) */
+  function refreshResults() {
+    var A = analyze(state.snaps);
+    if (!A) { render(); return; }
+    renderResults(A);
+  }
+
+  function pct(n, d) { return d > 0 ? Math.round(n / d * 100) : 0; }
+
+  function renderAccounts() {
+    var html = '';
+    state.accounts.forEach(function (a) {
+      var active = a.id === state.currentId;
+      html += '<button class="chip' + (active ? ' active' : '') + '" type="button" data-acct="' + esc(a.id) + '" aria-pressed="' + active + '">' +
+        esc(a.name) + (a.demo ? ' <span class="chip-demo">' + tr('샘플') + '</span>' : '') + '</button>';
+    });
+    html += '<button class="chip add" type="button" data-add-acct="1">' + tr('+ 계정 추가') + '</button>';
+    $('acctRow').innerHTML = html;
+  }
+
+  function kpiHTML(id, label, val, hint) {
+    var active = state.tab === id;
+    return '<button class="kpi' + (active ? ' active' : '') + '" type="button" data-kpi="' + id + '" aria-pressed="' + active + '">' +
+      '<span class="k-label">' + label + '</span><b>' + val + '</b><em>' + hint + '</em></button>';
+  }
+
+  function syncKpiActive() {
+    var list = document.querySelectorAll('.kpi');
+    for (var i = 0; i < list.length; i++) {
+      var on = list[i].getAttribute('data-kpi') === state.tab;
+      list[i].classList.toggle('active', on);
+      list[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function stagedHTML() {
+    if (!state.staged) return '';
+    var s = state.staged, parts = [];
+    if (s.followers) parts.push(tr('팔로워 {n}명', { n: s.followers.length }));
+    if (s.following) parts.push(tr('팔로잉 {n}명', { n: s.following.length }));
+    var need = s.followers ? tr('‘팔로잉’ 파일') : tr('‘팔로워’ 파일');
+    return '<div class="staged"><span><b>' + parts.join(' · ') + '</b> ' + tr('확인 — {need}도 함께 올려 주세요.', { need: need }) + '</span>' +
+      '<button class="linkbtn" type="button" data-stage-cancel="1">' + tr('취소') + '</button></div>';
+  }
+
+  /* v1.2 — one-glance follow balance (benchmark: Orbit / Unfollowify summary cards) */
+  function balanceHTML(A) {
+    var mutual = 0;
+    A.F.forEach(function (u) { if (A.G.has(u)) mutual++; });
+    var following = A.G.size, followers = A.F.size;
+    var nofb = following - mutual, fans = followers - mutual;
+    var p1 = pct(mutual, following), p2 = pct(mutual, followers);
+    var h = '<div class="balance" id="balance">';
+    h += '<div class="bal-head"><b>' + tr('팔로우 밸런스') + '</b><span>' + tr('맞팔 비율') + ' <b id="balancePct">' + p1 + '%</b></span></div>';
+    h += '<div class="balrow"><div class="bl"><span>' + tr('내가 팔로우하는 {n}명 중', { n: following }) + '</span><span>' + tr('맞팔 {m} · 맞팔 안 함 {k}', { m: mutual, k: nofb }) + '</span></div>' +
+      '<div class="balbar" role="img" aria-label="' + esc(tr('맞팔 {m} · 맞팔 안 함 {k}', { m: mutual, k: nofb })) + '"><i class="seg-a" id="balSegA" style="width:' + p1 + '%"></i><i class="seg-b" style="width:' + (following ? 100 - p1 : 0) + '%"></i></div>' +
+      '<div class="balleg"><span><i class="dot a"></i>' + tr('맞팔') + ' ' + mutual + '</span><span><i class="dot b"></i>' + tr('맞팔 안 함') + ' ' + nofb + '</span></div></div>';
+    h += '<div class="balrow"><div class="bl"><span>' + tr('나를 팔로우하는 {n}명 중', { n: followers }) + '</span><span>' + tr('맞팔 {m} · 팬 {k}', { m: mutual, k: fans }) + '</span></div>' +
+      '<div class="balbar" role="img" aria-label="' + esc(tr('맞팔 {m} · 팬 {k}', { m: mutual, k: fans })) + '"><i class="seg-a" style="width:' + p2 + '%"></i><i class="seg-b" style="width:' + (followers ? 100 - p2 : 0) + '%"></i></div>' +
+      '<div class="balleg"><span><i class="dot a"></i>' + tr('맞팔') + ' ' + mutual + '</span><span><i class="dot b"></i>' + tr('팬') + ' ' + fans + '</span></div></div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* v1.2 — next check date + local reminder (benchmark: Orbit export reminder) */
+  function remindMode() { var v = lsGet(K_REMIND); return (v === 'off' || v === '14') ? v : '7'; }
+  function remindDays() { var m = remindMode(); return m === 'off' ? 0 : (m === '14' ? 14 : 7); }
+  function nextCheckAt(A) { var d = remindDays(); if (!d || !A) return 0; return A.latest.at + d * 86400000; }
+
+  function nextCheckHTML(A) {
+    var at = nextCheckAt(A);
+    if (!at) return '';
+    var diff = Math.ceil((at - Date.now()) / 86400000);
+    var overdue = diff <= 0;
+    var when = overdue ? tr('오늘이 체크일이에요') : tr('{n}일 뒤', { n: diff });
+    return '<div class="nextcheck' + (overdue ? ' overdue' : '') + '" id="nextCheck"><span>' + tr('다음 체크일 <b>{d}</b>', { d: esc(fmtDateW(at)) }) + ' · ' + esc(when) + '</span>' +
+      '<button class="linkbtn" type="button" data-remind="1">' + tr('알림 설정') + '</button></div>';
+  }
+
+  /* =========================================================
+     v1.2 ad slots — fail-closed, static <a> only (spec §8)
+     Every href is a [LINK_REQUIRED:…] placeholder until issued, so
+     nothing renders today. No SDK, no iframe, no fetch. This module
+     never reads mc1: accounts/records/hidden keys.
+     ========================================================= */
+  var AD_CONFIG = {
+    "version": "2027-01-01.1",
+    "channels": {
+      "pickle": { "adsEnabled": false, "reason": "mini-app network sandbox + store review pending" },
+      "web": { "adsEnabled": true },
+      "play": { "adsEnabled": true }
+    },
+    "defaultLocale": "en",
+    "locales": {
+      "ko": {
+        "label": "광고",
+        "affiliate": "coupang",
+        "adNetwork": null,
+        "disclosures": {
+          "coupang": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+        },
+        "slots": {
+          "result_bottom_card": {
+            "enabled": true, "type": "affiliate-card", "network": "coupang",
+            "mount": "#resultPanel > #list + section", "maxPerScreen": 1, "dismissible": true,
+            "dismissKey": "mc1:ad-off:result_bottom_card", "disclosureKey": "coupang", "provider": "쿠팡 파트너스",
+            "items": [
+              { "id": "mpc_{ch}_kr_res_01", "subId": "mpc_{ch}_kr_res_01", "baseHref": "[LINK_REQUIRED:mpc_{ch}_kr_res_01]", "title": "[상품명_REQUIRED]", "desc": "[한 줄 이유_REQUIRED]", "icon": "stand" }
+            ]
+          },
+          "bottom_slim": {
+            "enabled": true, "type": "affiliate-slim", "network": "coupang",
+            "mount": ".wrap > .foot + section", "when": "noSnapshots", "maxPerScreen": 1, "dismissible": true,
+            "dismissKey": "mc1:ad-off:bottom_slim", "disclosureKey": "coupang", "provider": "쿠팡 파트너스",
+            "item": { "id": "mpc_{ch}_kr_slim_06", "subId": "mpc_{ch}_kr_slim_06", "baseHref": "[LINK_REQUIRED:mpc_{ch}_kr_slim_06]", "title": "[상품명_REQUIRED]", "icon": "battery" }
+          },
+          "tips_curation": {
+            "enabled": true, "type": "affiliate-list", "network": "coupang",
+            "mount": "#tipsSheet .tips-list", "maxPerScreen": 1, "dismissible": true,
+            "dismissKey": "mc1:ad-off:tips_curation", "disclosureKey": "coupang", "provider": "쿠팡 파트너스",
+            "items": [
+              { "id": "mpc_{ch}_kr_tip_02", "subId": "mpc_{ch}_kr_tip_02", "baseHref": "[LINK_REQUIRED:mpc_{ch}_kr_tip_02]", "title": "[상품명_REQUIRED]", "desc": "[설명_REQUIRED]", "icon": "tripod" },
+              { "id": "mpc_{ch}_kr_tip_03", "subId": "mpc_{ch}_kr_tip_03", "baseHref": "[LINK_REQUIRED:mpc_{ch}_kr_tip_03]", "title": "[상품명_REQUIRED]", "desc": "[설명_REQUIRED]", "icon": "light" },
+              { "id": "mpc_{ch}_kr_tip_04", "subId": "mpc_{ch}_kr_tip_04", "baseHref": "[LINK_REQUIRED:mpc_{ch}_kr_tip_04]", "title": "[상품명_REQUIRED]", "desc": "[설명_REQUIRED]", "icon": "mic" },
+              { "id": "mpc_{ch}_kr_tip_05", "subId": "mpc_{ch}_kr_tip_05", "baseHref": "[LINK_REQUIRED:mpc_{ch}_kr_tip_05]", "title": "[상품명_REQUIRED]", "desc": "[설명_REQUIRED]", "icon": "hub" }
+            ]
+          }
+        }
+      },
+      "en": { "label": "Ad", "affiliate": "amazon_us", "adNetwork": null, "disclosures": { "amazon_us": "As an Amazon Associate I earn from qualifying purchases." }, "slots": {} },
+      "ja": { "label": "広告", "affiliate": "amazon_jp", "adNetwork": null, "disclosures": {}, "slots": {} },
+      "es": { "label": "Publicidad", "affiliate": "amazon_es", "adNetwork": null, "disclosures": {}, "slots": {} }
+    }
+  };
+
+  var CHANNEL = (function () {
+    var c = window.__MC_CHANNEL;
+    if (c === 'pickle' || c === 'play' || c === 'web') return c;
+    try { if (window.self !== window.top) return 'pickle'; } catch (e) { return 'pickle'; }
+    return 'web';
+  })();
+
+  function computeAdsEnabled() {
+    var ch = AD_CONFIG.channels[CHANNEL];
+    return !!(ch && ch.adsEnabled) && lsGet(K_AD_OPTOUT) !== '1';
+  }
+  var ADS_ENABLED = computeAdsEnabled();
+
+  function adLocale() { return AD_CONFIG.locales[LOCALE] || AD_CONFIG.locales.en; }
+  function adChannelTag() { return CHANNEL === 'play' ? 'app' : 'web'; }
+  function adPlaceholder(v) { return !v || String(v).charAt(0) === '['; }
+  function adFill(v) { return String(v == null ? '' : v).replace(/\{ch\}/g, adChannelTag()); }
+
+  function withSubId(href, subId) {
+    if (!href || String(href).indexOf('[LINK_REQUIRED') === 0) return null;
+    if (/[?&]subId=/.test(href)) return href;
+    return href + (href.indexOf('?') === -1 ? '?' : '&') + 'subId=' + encodeURIComponent(subId);
+  }
+  function adItemHref(item) {
+    if (!item) return null;
+    return withSubId(adFill(item.baseHref), adFill(item.subId || ''));
+  }
+  function canRenderSlot(slotId, slot) {
+    if (!ADS_ENABLED || !slot || slot.enabled !== true) return false;
+    if (lsGet(K_AD_OFF + slotId) === '1') return false;
+    if (document.querySelector('[data-ad-slot="' + slotId + '"]')) return false;
+    return true;
+  }
+  function adCloseBtn(slotId, label) {
+    return '<button class="ad-close" type="button" data-ad-dismiss="' + esc(slotId) + '" aria-label="' + esc(label) + '">✕</button>';
+  }
+  /* v1.1 spec: no external image request before a click — local inline SVG icon + text card */
+  var AD_ICONS = {
+    stand: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="13" rx="2"/><path d="M12 16v3M7 21h10"/></svg>',
+    battery: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2M11 9l-2 3h4l-2 3"/></svg>',
+    tripod: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v7M12 11l-5 9M12 11l5 9M8 7h8"/></svg>',
+    light: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M12 2v1M4.5 5.5l.8.8M19.5 5.5l-.8.8M4 13H2M20 13h2M12 15v4M8 21h8"/></svg>',
+    mic: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',
+    hub: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M8 9V5M12 9V5M16 9V5M7 14h2M12 14h2"/></svg>'
+  };
+  function adIconTag(item, size) {
+    var key = (item && item.icon) ? item.icon : 'stand';
+    var inner = AD_ICONS[key] || AD_ICONS.stand;
+    var px = size === 64 ? 30 : 26;
+    return '<span class="ad-thumb" aria-hidden="true" style="display:grid;place-items:center;background:var(--accent-pale);color:var(--accent-deep)">' + inner.replace(/width="26" height="26"/, 'width="' + px + '" height="' + px + '"') + '</span>';
+  }
+
+  function mountResultBottomCard(A) {
+    if (!A) return;
+    var loc = adLocale();
+    var slot = loc.slots && loc.slots.result_bottom_card;
+    if (!canRenderSlot('result_bottom_card', slot)) return;
+    var item = slot.items && slot.items[0];
+    var href = adItemHref(item);
+    if (!href) return;  /* fail-closed: placeholder link → no DOM */
+    var label = loc.label || tr('광고');
+    var disc = loc.disclosures[slot.disclosureKey] || '';
+    var list = $('list'); if (!list) return;
+    list.insertAdjacentHTML('afterend',
+      '<section class="adslot ad-card" data-ad-slot="result_bottom_card" data-ad-network="' + esc(slot.network || '') + '" data-ad-id="' + esc(adFill(item.id || '')) + '" aria-label="' + esc(label) + '">' +
+      '<div class="ad-head"><span class="ad-label">' + esc(label) + '</span><span class="ad-provider">' + esc(slot.provider || '') + '</span>' + adCloseBtn('result_bottom_card', tr('광고 닫기')) + '</div>' +
+      '<a class="ad-link" href="' + esc(href) + '" target="' + '_blank' + '" rel="sponsored nofollow noopener">' + adIconTag(item, 56) +
+      '<span class="ad-txt"><b class="ad-title">' + esc(adPlaceholder(item.title) ? '' : item.title) + '</b><span class="ad-desc">' + esc(adPlaceholder(item.desc) ? '' : item.desc) + '</span></span>' +
+      '<span class="ad-go" aria-hidden="true">›</span></a>' +
+      '<p class="ad-disclosure">' + esc(disc) + '</p></section>');
+  }
+
+  function mountBottomSlim() {
+    if (state.snaps.length) {
+      var old = document.querySelector('[data-ad-slot="bottom_slim"]');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      return;
+    }
+    var loc = adLocale();
+    var slot = loc.slots && loc.slots.bottom_slim;
+    if (!canRenderSlot('bottom_slim', slot)) return;
+    var item = slot.item;
+    var href = adItemHref(item);
+    if (!href) return;  /* fail-closed */
+    var foot = document.querySelector('.wrap > .foot'); if (!foot) return;
+    var label = loc.label || tr('광고');
+    foot.insertAdjacentHTML('afterend',
+      '<aside class="adslot ad-slim" data-ad-slot="bottom_slim" data-ad-network="' + esc(slot.network || '') + '" data-ad-id="' + esc(adFill(item.id || '')) + '" aria-label="' + esc(label) + '">' +
+      '<div class="ad-slim-row"><span class="ad-label">' + esc(label) + '</span>' +
+      '<a class="ad-link" href="' + esc(href) + '" target="' + '_blank' + '" rel="sponsored nofollow noopener"><b>' + esc(adPlaceholder(item.title) ? '' : item.title) + '</b><span class="ad-go" aria-hidden="true">›</span></a>' +
+      adCloseBtn('bottom_slim', tr('광고 닫기')) + '</div>' +
+      '<p class="ad-disclosure">' + esc(loc.disclosures[slot.disclosureKey] || '') + '</p></aside>');
+  }
+
+  function dismissAdSlot(slotId) {
+    if (!slotId) return;
+    lsSet(K_AD_OFF + slotId, '1');
+    var els = document.querySelectorAll('[data-ad-slot="' + slotId + '"]');
+    for (var i = 0; i < els.length; i++) if (els[i].parentNode) els[i].parentNode.removeChild(els[i]);
+  }
+  function removeAllAdNodes() {
+    var els = document.querySelectorAll('[data-ad-slot]');
+    for (var i = 0; i < els.length; i++) if (els[i].parentNode) els[i].parentNode.removeChild(els[i]);
+  }
+
+  var TIPS = [
+    { b: '파일은 한 장만, 일주일 뒤 한 번 더', s: '오늘 파일을 저장해 두고, 일주일 뒤 새 파일을 올리면 그사이 끊긴 사람을 찾아 드려요.' },
+    { b: '브랜드·공식계정은 ‘보관’으로', s: '‘보관’을 누르면 목록에서 빠지고, ‘보관’ 탭에서 다시 볼 수 있어요.' },
+    { b: '내보내기 설정 세 가지', s: '팔로워 및 팔로잉만 체크 · 기간 ‘전체 기간’ · 형식 ‘JSON’. 이 세 가지만 지키면 돼요.' },
+    { b: '‘끊긴 사람’이 전부 언팔은 아니에요', s: '탈퇴·비활성화·아이디를 바꾼 계정도 여기에 보일 수 있어요.' },
+    { b: '파일은 이 기기 밖으로 나가지 않아요', s: '로그인 없이 내 폰에서만 읽고, 이 기기 안에만 저장해요.' }
+  ];
+
+  function openTipsSheet() {
+    var loc = adLocale();
+    var slot = loc.slots && loc.slots.tips_curation;
+    var items = [];
+    if (ADS_ENABLED && slot && slot.enabled === true && lsGet(K_AD_OFF + 'tips_curation') !== '1') {
+      (slot.items || []).forEach(function (it) {
+        var href = adItemHref(it);
+        if (href) items.push({ it: it, href: href });
+      });
+    }
+    var label = loc.label || tr('광고');
+    var disc = items.length ? (loc.disclosures[slot.disclosureKey] || '') : '';
+    var h = '<div id="tipsSheet"><h3>' + tr('인스타 운영 팁 · 장비') + '</h3>';
+    if (items.length) h += '<p class="ad-note">' + esc(disc) + '</p>';
+    h += '<ul class="tips-list" id="tipsList">';
+    TIPS.forEach(function (t) {
+      h += '<li class="tip-item"><span class="tip-txt"><b>' + tr(t.b) + '</b><span>' + tr(t.s) + '</span></span></li>';
+    });
+    items.forEach(function (x) {
+      var it = x.it;
+      h += '<li class="ad-item" data-ad-slot="tips_curation" data-ad-network="' + esc(slot.network || '') + '" data-ad-id="' + esc(adFill(it.id || '')) + '">' + adIconTag(it, 64) +
+        '<span class="tip-txt"><span class="ad-label">' + esc(label) + '</span><b>' + esc(adPlaceholder(it.title) ? '' : it.title) + '</b><span>' + esc(adPlaceholder(it.desc) ? '' : it.desc) + '</span></span>' +
+        '<a class="rbtn" href="' + esc(x.href) + '" target="' + '_blank' + '" rel="sponsored nofollow noopener">' + tr('보기 ›') + '</a></li>';
+    });
+    h += '</ul>';
+    if (items.length) h += '<p class="ad-disclosure">' + esc(disc) + '</p><button class="btn ghost big" type="button" data-ad-dismiss="tips_curation">' + tr('이 추천 닫기') + '</button>';
+    h += '<button class="btn ghost big" type="button" data-close="1">' + tr('닫기') + '</button></div>';
+    openSheet(h);
+  }
+
+  function openSettingsSheet() {
+    var optout = lsGet(K_AD_OPTOUT) === '1';
+    var h = '<div id="settingsSheet"><h3>' + tr('설정') + '</h3>';
+    h += '<p>' + tr('언어와 광고 설정은 이 기기에만 저장돼요.') + '</p>';
+    h += '<div class="idsub">' + tr('언어') + '</div><div class="ropts">';
+    var opts = [
+      { v: 'ko', t: '한국어', soon: false },
+      { v: 'en', t: 'English', soon: false },
+      { v: 'ja', t: '日本語', soon: true },
+      { v: 'es', t: 'Español', soon: true }
+    ];
+    opts.forEach(function (o) {
+      var on = LOCALE === o.v;
+      h += '<button class="ropt' + (on ? ' on' : '') + (o.soon ? ' soon' : '') + '" type="button" data-set-locale="' + o.v + '" aria-pressed="' + on + '">' + esc(o.t) +
+        '<small class="' + (on ? 'ok' : '') + '">' + (on ? tr('선택됨') : (o.soon ? tr('준비 중 · English로 표시') : '')) + '</small></button>';
+    });
+    h += '</div>';
+    h += '<div class="idsub">' + tr('광고') + '</div><div class="ropts">';
+    h += '<button class="ropt" id="btnAdToggle" type="button" data-ad-toggle="1" aria-pressed="' + (!optout) + '">' + tr('광고 표시') + '<small class="' + (!optout ? 'ok' : '') + '">' + (optout ? tr('꺼짐') : tr('켜짐')) + '</small></button>';
+    h += '</div>';
+    h += '<p class="idnote">' + (optout ? tr('광고를 끄면 제휴 추천 영역이 표시되지 않아요.') : tr('광고는 결과 목록 아래와 팁 시트에만 나오고, 전면 광고는 넣지 않아요.')) + '</p>';
+    if (CHANNEL === 'pickle') h += '<p class="idnote">' + tr('미니앱 버전에서는 광고 슬롯이 완전히 꺼져 있어요.') + '</p>';
+    h += '<p class="idnote">' + tr('맞팔체크 v1.4 · 개인정보 처리방침은 출시할 때 게시해요.') + '</p>';
+    h += '<button class="btn ghost big" type="button" data-close="1">' + tr('닫기') + '</button></div>';
+    openSheet(h);
+  }
+
+  function renderSnapPanel(A) {
+    var host = $('snapPanel');
+    var h = '';
+    if (!A) {
+      h += '<div class="hero-empty" id="drop">' +
+        '<h2>' + tr('내 인스타 파일만 올리면<br>누가 맞팔을 끊었는지 바로 보여요') + '</h2>' +
+        '<p>' + tr('인스타에서 받은 파일 하나면 돼요. 로그인도, 설치도 필요 없어요.') + '</p>' +
+        '<div class="steps3">' +
+          '<button class="step3 tap first" id="stepFile" type="button" aria-label="' + esc(tr('파일 받는 방법 보기')) + '"><i>1</i><b>' + tr('파일 받기') + '</b><span class="step-go">' + tr('눌러서 보기 ›') + '</span></button>' +
+          '<span class="step3-arrow" aria-hidden="true">›</span>' +
+          '<button class="step3 tap" id="stepUpload" type="button" aria-label="' + esc(tr('내 인스타 파일 올리기')) + '"><i>2</i><b>' + tr('올리기') + '</b><span>' + tr('파일 고르면 끝') + '</span></button>' +
+          '<span class="step3-arrow" aria-hidden="true">›</span>' +
+          '<div class="step3"><i>3</i><b>' + tr('바로 확인') + '</b><span>' + tr('자동으로 정리') + '</span></div>' +
+        '</div>' +
+        '<button class="btn primary big cta" id="btnPick" type="button">' + tr('내 인스타 파일 올리기') + '</button>' +
+        '<div class="zipwarn" id="zipTip"><span class="zi" aria-hidden="true">!</span><span>' + tr('<b>압축 풀지 마세요!</b> 받은 ZIP 파일 그대로 바로 올리세요') + '</span></div>' +
+        '<button class="linkbtn demo-link" id="btnDemo" type="button">' + tr('처음이신가요? 1초 만에 샘플로 보기') + '</button>' +
+        stagedHTML() +
+      '</div>';
+    } else {
+      var latest = A.latest, prev = A.prev;
+      h += '<div class="record-top"><div>' +
+        '<div class="record-title">' + tr('최근 기록 <b>{d}</b>', { d: fmtDT(latest.at) }) + '</div>' +
+        (prev
+          ? '<div class="record-sub">' + tr('이전 기록({d})과 자동 비교했어요', { d: fmtDT(prev.at) }) + '</div>'
+          : '<div class="record-sub">' + tr('첫 기록이에요 · 며칠 뒤 새 파일을 한 번 더 올리면 끊긴 사람을 찾아 드려요') + '</div>') +
+        '</div><button class="linkbtn" id="btnRecords" type="button">' + tr('기록 {n}개 ›', { n: state.snaps.length }) + '</button></div>';
+      h += '<div class="kpis">' +
+        kpiHTML('nofollow', tr('맞팔 안 함'), tabCount(A, 'nofollow'), tr('내가 팔로우만 해요')) +
+        kpiHTML('unfollow', tr('끊긴 사람'), prev ? tabCount(A, 'unfollow') : '–', prev ? tr('나를 언팔한 사람') : tr('다음 기록부터')) +
+        kpiHTML('newf', tr('새 팔로워'), prev ? tabCount(A, 'newf') : '–', prev ? tr('새로 나를 팔로우') : tr('다음 기록부터')) +
+        kpiHTML('fans', tr('팬'), tabCount(A, 'fans'), tr('나는 팔로우 안 해요')) +
+      '</div>';
+      h += balanceHTML(A);
+      h += nextCheckHTML(A);
+      h += '<button class="btn ghost big nextbtn" id="btnPick" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' + tr('새 파일 올려서 비교하기') + '</button>';
+      h += stagedHTML();
+    }
+    host.innerHTML = h;
+  }
+
+  function renderResults(A) {
+    var panel = $('resultPanel');
+    if (!A) { panel.hidden = true; $('tabs').innerHTML = ''; $('periodBar').hidden = true; $('periodBar').innerHTML = ''; $('list').innerHTML = ''; $('notice').innerHTML = ''; var cb0 = $('copiedBar'); if (cb0) { cb0.hidden = true; cb0.innerHTML = ''; } return; }
+    panel.hidden = false;
+
+    var th = '';
+    TAB_DEFS.forEach(function (t) {
+      var cnt;
+      if (!A.hasPrev && (t.id === 'unfollow' || t.id === 'newf')) cnt = '–';
+      else cnt = tabCount(A, t.id);
+      var on = state.tab === t.id;
+      th += '<button class="tab' + (on ? ' active' : '') + '" type="button" role="tab" aria-selected="' + on + '" data-tab="' + t.id + '">' + tabLabel(t) + ' <span class="cnt">' + cnt + '</span></button>';
+    });
+    $('tabs').innerHTML = th;
+    var pb = $('periodBar');
+    if (pb) {
+      /* v1.3: 기간 필터는 맞팔 안 함 탭에서만 — 다른 탭과 빈 목록에서는 숨김 */
+      if (state.tab === 'nofollow' && periodBase(A).length > 0) {
+        pb.hidden = false;
+        pb.innerHTML = periodBarHTML(A);
+      } else {
+        pb.hidden = true;
+        pb.innerHTML = '';
+      }
+    }
+    $('notice').innerHTML = noticeHTML(A);
+    renderCopiedBar(A);
+    renderList(A);
+    var ss = $('sortSel'); if (ss) ss.value = state.sort;
+    syncKpiActive();
+    mountResultBottomCard(A);
+  }
+
+  function noticeHTML(A) {
+    var tab = state.tab, excN, html;
+    if (tab === 'nofollow') {
+      excN = A.lists.nofollow.filter(function (r) { return state.exc.has(r.u); }).length;
+      html = '<div class="notice">' + tr('내가 팔로우하지만 <b>상대는 나를 팔로우하지 않는</b> 사람이에요. 브랜드·공식계정은 ‘보관’을 누르면 잠시 보관함으로 옮겨져요.');
+      if (excN) html += tr(' 지금 보관한 계정 {n}명은 ‘보관’ 탭에서 다시 볼 수 있어요.', { n: excN });
+      html += '</div>';
+      return html;
+    }
+    if (tab === 'unfollow') {
+      if (!A.hasPrev) return '<div class="notice warn">' + tr('<b>오늘 기록 저장 완료!</b> 며칠 뒤 새 파일을 한 번 더 올리면 그사이에 끊긴 사람을 자동으로 찾아 드려요.') + '</div>';
+      return '<div class="notice">' + tr('이전 기록({p})에는 있었는데 최근 기록({l})에서 사라진 사람이에요. <b>탈퇴·비활성화·아이디를 바꾼 계정</b>도 여기에 보일 수 있어요. 브랜드·공식계정은 ‘보관’을 누르면 잠시 보관함으로 옮겨져요.', { p: fmtDShort(A.prev.at), l: fmtDShort(A.latest.at) }) + '</div>';
+    }
+    if (tab === 'newf') {
+      if (!A.hasPrev) return '<div class="notice warn">' + tr('<b>오늘 기록 저장 완료!</b> 며칠 뒤 새 파일을 한 번 더 올리면 그사이 새로 나를 팔로우한 사람을 알려 드려요.') + '</div>';
+      return '<div class="notice">' + tr('최근 기록에서 새로 나를 팔로우한 사람이에요.') + '</div>';
+    }
+    if (tab === 'fans') return '<div class="notice">' + tr('나를 팔로우하는데 <b>내가 맞팔하지 않은</b> 사람이에요.') + '</div>';
+    if (tab === 'mutual') return '<div class="notice">' + tr('서로 팔로우 중인 사람이에요.') + '</div>';
+    return '<div class="notice">' + tr('‘보관’을 눌러 보관해 둔 계정이에요. <b>다시 보기</b>를 누르면 원래 목록으로 돌아와요.') + '</div>';
+  }
+
+  function copiedRowsInTab(A, tab) {
+    if (!A || tab === 'exc' || !state.copied || !state.copied.size) return 0;
+    var list = A.lists[tab] || [];
+    var n = 0;
+    for (var i = 0; i < list.length; i++) if (isCopiedUser(list[i].u)) n++;
+    return n;
+  }
+
+  /* v1.4: 진행률 — 지금 탭(기간 필터·검색 반영)에서 확인한 수 / 전체 / 남은 수 */
+  function copiedStats(A) {
+    if (!A || state.tab === 'exc' || !state.copied || !state.copied.size) return null;
+    var rows = rowsForTab(A, state.tab);
+    var done = 0;
+    for (var i = 0; i < rows.length; i++) if (isCopiedUser(rows[i].u)) done++;
+    if (!done) return null;
+    return { done: done, total: rows.length, left: rows.length - done };
+  }
+
+  /* v1.4: 목록 상단 — 확인 N / M명 · 남은 K명 + 복사 표시 초기화(44px · 되돌리기 토스트) */
+  function renderCopiedBar(A) {
+    var bar = $('copiedBar');
+    if (!bar) return;
+    var st = copiedStats(A);
+    if (!st) { bar.hidden = true; bar.innerHTML = ''; return; }
+    bar.hidden = false;
+    bar.innerHTML = '<span class="copiedprog" id="copiedProg">' + esc(tr('확인 {n} / {m}명 · 남은 {k}명', { n: st.done, m: st.total, k: st.left })) + '</span>' +
+      '<button class="linkbtn copiedreset" type="button" id="btnCopiedReset" data-copied-reset="1">' + tr('복사 표시 초기화') + '</button>';
+  }
+
+  function blankTitle(A) {
+    if (state.search.trim()) return tr('검색 결과가 없어요');
+    if (state.tab === 'nofollow' && state.periodFilter !== 'all' && periodBase(A).length > 0) {
+      return tr('{n}일 넘게 맞팔 안 한 사람이 없어요!', { n: periodMin(state.periodFilter) });
+    }
+    switch (state.tab) {
+      case 'nofollow': return tr('맞팔 안 한 사람이 없어요');
+      case 'unfollow': return A.hasPrev ? tr('그사이 나를 언팔한 사람이 없어요') : tr('아직 비교할 기록이 없어요');
+      case 'newf': return A.hasPrev ? tr('새로 나를 팔로우한 사람이 없어요') : tr('아직 비교할 기록이 없어요');
+      case 'fans': return tr('맞팔 안 된 팬이 없어요');
+      case 'mutual': return tr('맞팔 중인 사람이 없어요');
+      case 'exc': return tr('보관한 계정이 없어요');
+    }
+    return tr('표시할 사람이 없어요');
+  }
+
+  function blankSub(A) {
+    if (state.search.trim()) return tr('다른 아이디로 검색해 보세요.');
+    if (state.tab === 'nofollow' && state.periodFilter !== 'all' && periodBase(A).length > 0) {
+      return tr('더 짧은 기간을 골라 보거나 ‘전체 보기’를 눌러 보세요.');
+    }
+    switch (state.tab) {
+      case 'unfollow': return A.hasPrev ? tr('이번 기록에서는 끊긴 사람이 없었어요.') : tr('며칠 뒤 새 파일을 한 번 더 올리면 그사이에 끊긴 사람을 자동으로 찾아 드려요.');
+      case 'newf': return A.hasPrev ? tr('이번 기록에는 새 팔로워가 없었어요.') : tr('며칠 뒤 새 파일을 한 번 더 올리면 새로 팔로우한 사람을 알려 드려요.');
+      case 'exc': return tr('브랜드·공식계정처럼 정리 대상이 아닌 계정에 ‘보관’을 눌러 보세요.');
+      case 'nofollow': return state.exc.size ? tr('보관한 계정은 ‘보관’ 탭에서 다시 볼 수 있어요.') : tr('모두 맞팔 중이에요.');
+      default: return tr('목록이 비어 있어요.');
+    }
+  }
+
+  /* Usernames may be long (faber.ai.studio, really.long.studio.name): allow a clean break
+     after dots/underscores (<wbr>) instead of clipping the name on narrow phones. */
+  function wrapUser(u) {
+    return esc(u).replace(/([._])/g, '$1<wbr>');
+  }
+
+  function rowHTML(r, A, isStart) {
+    var isExc = state.tab === 'exc';
+    var isCopied = !isExc && isCopiedUser(r.u);
+    var initial = (r.u.charAt(0) || '?').toUpperCase();
+    var meta = '';
+    if (isStart) meta += '<span class="tag start">' + tr('여기서 시작함') + '</span>';
+    if (isCopied) meta += '<span class="tag copied">' + tr('복사함') + '</span>';
+    if (isExc) {
+      meta += '<span class="tag">' + tr('원래 {t} 목록', { t: esc(tagText(r.tag)) }) + '</span>';
+    } else if (r.tag) {
+      var cls = 'tag';
+      if (r.tag === '이번에 끊김' || r.tag === '맞팔 해지') cls += ' red';
+      else if (r.tag === '새 팔로워') cls += ' primary';
+      meta += '<span class="' + cls + '">' + esc(tagText(r.tag)) + '</span>';
+    }
+    if (r.tsLabel) meta += '<span class="when">' + esc(r.tsLabel) + '</span>';
+    if (state.tab === 'nofollow' && tsToMs(r.ts)) {
+      /* v1.3: 선팔 경과일 배지 — 오늘 기준 D+N (EN: Nd / Today) */
+      var ed = elapsedDays(r.ts);
+      if (ed >= 0) meta += '<span class="dnum">' + esc(dLabel(ed)) + '</span>';
+    }
+
+    var actBtn = isExc
+      ? '<button class="rbtn primary" type="button" data-act="restore" data-u="' + esc(r.u) + '" aria-label="' + esc(tr('{u} 다시 보기', { u: r.u })) + '">' + tr('다시 보기') + '</button>'
+      : '<button class="rbtn" type="button" data-act="exclude" data-u="' + esc(r.u) + '" aria-label="' + esc(tr('{u} 보관', { u: r.u })) + '">' + tr('보관') + '</button>';
+
+    var ava = '<span class="ava" aria-hidden="true">' + esc(initial) + '</span>';
+    var uname = '<div class="uname" title="' + esc(r.u) + '">' + wrapUser(r.u) + '</div>';
+    var ract = '<div class="ract">' +
+        '<button class="rbtn link" type="button" data-act="profile" data-u="' + esc(r.u) + '" aria-label="' + esc(tr('{u} 아이디 보기', { u: r.u })) + '">' + tr('아이디') + '</button>' +
+        actBtn +
+      '</div>';
+    if (isStart) {
+      /* v1.4: 시작 행은 메타를 전체 폭 줄로 내려 슬림하게(배지·날짜·D+N이 2줄 안에) */
+      return '<li class="row copied start-here">' +
+        '<div class="rowtop">' + ava + '<div class="who">' + uname + '</div>' + ract + '</div>' +
+        (meta ? '<div class="meta meta-start">' + meta + '</div>' : '') +
+      '</li>';
+    }
+    return '<li class="row' + (isCopied ? ' copied' : '') + '">' +
+      ava +
+      '<div class="who">' + uname + (meta ? '<div class="meta">' + meta + '</div>' : '') + '</div>' +
+      ract +
+    '</li>';
+  }
+
+  function renderList(A) {
+    var host = $('list');
+    var rows = rowsForTab(A, state.tab);
+    var total = rows.length;
+    /* v1.4 경량화: 60명 넘는 긴 목록은 화면 밖 행을 건너뛰어 그린다(content-visibility: auto) */
+    host.classList.toggle('long', total > 60);
+    if (!total) {
+      var blankExtra = '';
+      if (!state.search.trim() && state.tab === 'nofollow' && state.periodFilter !== 'all' && periodBase(A).length > 0) {
+        blankExtra = '<button class="btn primary blankbtn" type="button" data-period-reset="1">' + tr('전체 보기') + '</button>';
+      }
+      host.innerHTML = '<li class="blank"><b>' + esc(blankTitle(A)) + '</b><span>' + esc(blankSub(A)) + '</span>' + blankExtra + '</li>';
+      return;
+    }
+    var show = rows.slice(0, state.limit);
+    var h = '';
+    if (state.search.trim()) h += '<li class="countline">' + esc(tr('검색 결과 {n}명', { n: total })) + '</li>';
+    var isCheckTab = (state.tab !== 'exc');
+    var allCopied = isCheckTab && rows.length > 0 && rows.every(function (r) { return isCopiedUser(r.u); });
+    if (allCopied) {
+      /* v1.4: 검색·기간 필터 중이면 ‘지금 조건 기준’임을 분명히 — 전체 목록이면 기존 문구 그대로 */
+      var filteredView = !!state.search.trim() || (state.tab === 'nofollow' && state.periodFilter !== 'all');
+      h += '<li class="alldone">' + (filteredView
+        ? esc(tr('지금 조건에 맞는 {n}명은 모두 확인했어요. 위에서 조건을 바꾸면 나머지를 이어서 확인할 수 있어요.', { n: total }))
+        : tr('이 목록은 모두 확인했어요! 처음부터 다시 하려면 위 ‘복사 표시 초기화’를 눌러 주세요.')) + '</li>';
+    }
+    /* v1.4: 첫 복사자가 보관·필터·검색으로 빠져도 핀이 사라지지 않도록 현재 목록 기준 fallback */
+    var firstKey = isCheckTab ? firstCopiedUser(rows) : '';
+    for (var i = 0; i < show.length; i++) {
+      var isStart = !!(firstKey && normUser(show[i].u) === firstKey);
+      h += rowHTML(show[i], A, isStart);
+    }
+    if (total > show.length) h += '<li><button class="morebtn" id="btnMore" type="button">' + esc(tr('더 보기 ({n}명 남음)', { n: total - show.length })) + '</button></li>';
+    host.innerHTML = h;
+  }
+
+  /* =========================================================
+     Sheets (guide / snapshots / accounts / dialogs)
+     ========================================================= */
+
+  /* v1.4: 모달 접근성 — 열 때 포커스를 시트 안으로, Tab은 시트 안에서만 돌고, 닫으면 원래 버튼으로 복귀 */
+  var sheetLastFocus = null;
+  var sheetLastUser = null;
+  function sheetFocusables(root) {
+    var sel = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+    var all = Array.prototype.slice.call(root.querySelectorAll(sel));
+    return all.filter(function (el) { return !el.hidden && el.getClientRects().length > 0; });
+  }
+
+  function openSheet(html) {
+    var m = $('modal');
+    var ae = document.activeElement;
+    /* 중첩 시트(확인 시트 등)는 원래 트리거를 그대로 기억한다 */
+    if (!(ae && ae.closest && ae.closest('#modal'))) {
+      sheetLastFocus = (ae && ae !== document.body) ? ae : null;
+      sheetLastUser = (ae && ae.getAttribute) ? ae.getAttribute('data-u') : null;
+    }
+    m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" tabindex="-1">' + '<div class="sheet-handle" aria-hidden="true"></div>' + html + '</div>';
+    var sheet = m.firstElementChild;
+    var title = sheet.querySelector('h3');
+    var titleText = title ? title.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (!titleText) titleText = tr('대화상자');
+    sheet.setAttribute('aria-label', titleText);
+    m.hidden = false;
+    document.body.classList.add('modal-open');
+    sheet.scrollTop = 0;
+    try { sheet.focus({ preventScroll: true }); } catch (e) { try { sheet.focus(); } catch (e2) {} }
+  }
+
+  function closeSheet() {
+    var m = $('modal');
+    if (!m) return;
+    if (m.hidden) { m.innerHTML = ''; return; }
+    var lf = sheetLastFocus, lu = sheetLastUser;
+    sheetLastFocus = null; sheetLastUser = null;
+    m.hidden = true;
+    m.innerHTML = '';
+    document.body.classList.remove('modal-open');
+    /* 원래 버튼이 아직 있으면 그대로, 목록이 다시 그려졌으면 같은 아이디의 ‘아이디’ 버튼으로 복귀 */
+    if (lf && lf.isConnected && lf.getClientRects().length) {
+      try { lf.focus({ preventScroll: true }); } catch (e) {}
+      return;
+    }
+    if (lu) {
+      var opts = document.querySelectorAll('#list button[data-act="profile"]');
+      for (var i = 0; i < opts.length; i++) {
+        if (opts[i].getAttribute('data-u') === lu) {
+          try { opts[i].focus({ preventScroll: true }); } catch (e3) {}
+          break;
+        }
+      }
+    }
+  }
+
+  function confirmSheet(title, messageHtml, okLabel, onOk) {
+    openSheet('<h3>' + esc(title) + '</h3><p>' + messageHtml + '</p>' +
+      '<div class="sheet-btns"><button class="btn danger big" id="btnConfirmOk" type="button">' + esc(okLabel) + '</button>' +
+      '<button class="btn ghost big" type="button" data-close="1">' + tr('취소') + '</button></div>');
+    $('btnConfirmOk').addEventListener('click', function () { closeSheet(); onOk(); });
+  }
+
+  function guideKey(i) { return PREFIX + 'guide14:' + i; }
+  function guideChecked(i) { return lsGet(guideKey(i)) === '1'; }
+  function guideDoneCount() { var n = 0; for (var i = 0; i < GUIDE_STEPS.length; i++) if (guideChecked(i)) n++; return n; }
+
+  function openGuide() {
+    var total = GUIDE_STEPS.length, done = guideDoneCount();
+    var h = '<h3>' + tr('파일 받는 방법') + '</h3><p>' + tr('인스타 앱에서 아래 14단계를 화면 그대로 하나씩 따라 눌러 주세요. 한 번만 해 두면 돼요.') + '</p>';
+    h += '<div class="gprog"><div class="gprog-txt"><b id="guideProgressText">' + done + ' / ' + total + ' ' + tr('완료') + '</b>' +
+      '<button class="linkbtn" type="button" data-guide-reset="1">' + tr('체크 지우기') + '</button></div>' +
+      '<div class="gbar"><i id="guideBar" style="transform:scaleX(' + (done / total).toFixed(4) + ')"></i></div></div>';
+    h += '<div class="gsteps">';
+    GUIDE_STEPS.forEach(function (s, i) {
+      var on = guideChecked(i);
+      h += '<button class="gstep' + (on ? ' done' : '') + '" type="button" data-gstep="' + i + '" aria-pressed="' + on + '">' +
+        '<span class="gn">' + (i + 1) + '</span>' +
+        '<span class="gtext"><span class="gt">' + tr(s.h) + '</span>' +
+        (s.w ? '<span class="gwarn">' + tr(s.w) + '</span>' : '') +
+        '<span class="gd">' + tr(s.d) + '</span></span>' +
+        '<span class="gbox" aria-hidden="true">' + (on ? CHECK_SVG : '') + '</span>' +
+      '</button>';
+    });
+    h += '</div>';
+    h += '<div class="gdone" id="guideDone"' + (done >= total ? '' : ' hidden') + '>' +
+      '<b>' + tr('다 됐어요! 14단계 모두 끝났어요!') + '</b>' +
+      '<span class="gwarn">' + tr('압축 풀지 마세요! 받은 ZIP 파일 그대로 바로 올리세요') + '</span></div>';
+    h += '<button class="btn primary big" type="button" data-guide-upload="1">' + tr('다 됐어요! 파일 올리기') + '</button>';
+    h += '<details><summary>' + tr('왜 두 번째 파일부터 ‘끊긴 사람’이 보이나요?') + '</summary><p>' + tr('파일 하나에는 그 순간의 상태만 담겨 있어요. 이전 기록과 비교해야 그사이 나를 언팔한 사람을 알 수 있어요. 오늘 파일을 받아 두고, 며칠~한 주 뒤 새 파일을 올리면 바로 비교돼요.') + '</p></details>';
+    h += '<details><summary>' + tr('탈퇴·비활성화·아이디를 바꾼 계정은요?') + '</summary><p>' + tr('팔로워 목록에서 빠지면 ‘끊긴 사람’처럼 보일 수 있어요. 의심되는 계정은 ‘아이디’를 눌러 아이디를 복사한 뒤 인스타 앱에서 직접 찾아 확인해 보세요.') + '</p></details>';
+    h += '<details><summary>' + tr('비밀번호를 입력하나요?') + '</summary><p>' + tr('아니요. 로그인도 비밀번호 입력도 없어요. 파일은 이 폰 밖으로 나가지 않아요.') + '</p></details>';
+    h += '<details><summary>' + tr('내 정보는 어디에 저장되나요?') + '</summary><p>' + tr('이 폰(브라우저) 안에만 저장돼요. 어디로도 보내지 않고, 결과를 보려고 광고를 보거나 결제하지 않아요.') + '</p></details>';
+    if (LANG === 'en') h += '<p class="idnote" id="guideNote">' + tr('English menu names follow Instagram’s official English UI and will be re-checked on a real device before release.') + '</p>';
+    h += '<button class="btn ghost big" type="button" data-close="1">' + tr('닫기') + '</button>';
+    openSheet(h);
+  }
+
+  function onGStepClick(btn) {
+    var i = Number(btn.getAttribute('data-gstep'));
+    var was = guideChecked(i);
+    if (was) lsDel(guideKey(i)); else lsSet(guideKey(i), '1');
+    var now = !was;
+    btn.classList.toggle('done', now);
+    btn.setAttribute('aria-pressed', now ? 'true' : 'false');
+    var box = btn.querySelector('.gbox');
+    if (box) box.innerHTML = now ? CHECK_SVG : '';
+    updateGuideProgress();
+  }
+
+  function updateGuideProgress() {
+    var done = guideDoneCount(), total = GUIDE_STEPS.length;
+    var t = $('guideProgressText'); if (t) t.textContent = done + ' / ' + total + ' ' + tr('완료');
+    var bar = $('guideBar'); if (bar) bar.style.transform = 'scaleX(' + (done / total).toFixed(4) + ')'; /* v1.4: width 대신 scaleX(리플로우 0) */
+    var fin = $('guideDone');
+    if (fin) {
+      var wasHidden = fin.hidden;
+      fin.hidden = done < total;
+      if (wasHidden && done >= total && fin.scrollIntoView) {
+        setTimeout(function () {
+          try { fin.scrollIntoView({ behavior: scrollBehavior(), block: 'center' }); } catch (e) { fin.scrollIntoView(); }
+        }, 60);
+      }
+    }
+  }
+
+  function resetGuideChecks() {
+    for (var i = 0; i < GUIDE_STEPS.length; i++) lsDel(guideKey(i));
+    openGuide();
+  }
+
+  function openSnapSheet() {
+    var snaps = state.snaps;
+    var h = '<h3>' + tr('지난 기록') + ' <small>' + esc(curAccount().name) + '</small></h3>';
+    h += '<p>' + tr('새 파일을 올릴 때마다 기록이 하나씩 쌓여요. 최근 기록 2개를 자동으로 비교해요.') + '</p>';
+    if (snaps.length >= 2) {
+      var max = 0;
+      snaps.forEach(function (s) { if (s.followers.length > max) max = s.followers.length; });
+      h += '<div class="trend" id="trendCard"><h4>' + tr('팔로워 변화 추이') + '</h4><div class="trend-bars">';
+      snaps.forEach(function (s, i) {
+        var n = s.followers.length;
+        var hp = max > 0 ? Math.max(6, Math.round(n / max * 100)) : 6;
+        h += '<div class="trend-col' + (i === snaps.length - 1 ? ' latest' : '') + '" data-followers="' + n + '"><em>' + n + '</em><i style="height:' + hp + '%"></i><span>' + esc(fmtDShort(s.at)) + '</span></div>';
+      });
+      h += '</div></div>';
+    }
+    h += '<ul class="snaplist">';
+    for (var i = snaps.length - 1; i >= 0; i--) {
+      var s = snaps[i];
+      var p = i > 0 ? snaps[i - 1] : null;
+      var badge = i === snaps.length - 1 ? ' <span class="tag primary">' + tr('최근 기록') + '</span>' : (i === snaps.length - 2 ? ' <span class="tag">' + tr('이전 기록') + '</span>' : '');
+      var delta = '';
+      if (p) {
+        var pf = {}, cf = {}, j;
+        for (j = 0; j < p.followers.length; j++) pf[p.followers[j]] = 1;
+        for (j = 0; j < s.followers.length; j++) cf[s.followers[j]] = 1;
+        var lost = 0, gained = 0;
+        for (j = 0; j < p.followers.length; j++) if (!cf[p.followers[j]]) lost++;
+        for (j = 0; j < s.followers.length; j++) if (!pf[s.followers[j]]) gained++;
+        var df = s.followers.length - p.followers.length;
+        delta = ' <span class="sdelta">' + esc(tr('팔로워 {d} · 끊긴 사람 {l} · 새 팔로워 {g}', { d: (df >= 0 ? '+' : '') + df, l: lost, g: gained })) + '</span>';
+      }
+      h += '<li><div class="sinfo"><b>' + fmtDTSec(s.at) + '</b>' + badge + delta +
+        '<span class="scount">' + esc(tr('팔로워 {f} · 팔로잉 {g}', { f: s.followers.length, g: s.following.length })) + '</span></div>' +
+        '<button class="rbtn" type="button" data-snap-del="' + esc(s.id) + '" aria-label="' + esc(tr('{d} 기록 지우기', { d: fmtDT(s.at) })) + '">' + tr('지우기') + '</button></li>';
+    }
+    h += '</ul>';
+    h += '<button class="btn danger big" type="button" data-snap-clear="1">' + tr('이 계정의 기록 모두 지우기') + '</button>';
+    h += '<button class="btn ghost big" type="button" data-close="1">' + tr('닫기') + '</button>';
+    openSheet(h);
+  }
+
+  /* v1.2 — check-day reminder settings (local only; no push server) */
+  function openRemindSheet() {
+    var cur = remindMode();
+    var opts = [
+      { v: '7', t: tr('매주 (7일마다)') },
+      { v: '14', t: tr('2주마다 (14일)') },
+      { v: 'off', t: tr('알림 끄기') }
+    ];
+    var h = '<h3>' + tr('체크일 알림') + '</h3><p>' + tr('이 기기에서 앱을 열 때 체크할 날이 지났으면 홈에 알려 드려요. 서버가 없어서 휴대폰 푸시 알림은 보내지 않아요.') + '</p><div class="ropts">';
+    opts.forEach(function (o) {
+      h += '<button class="ropt' + (cur === o.v ? ' on' : '') + '" type="button" data-remind-set="' + o.v + '" aria-pressed="' + (cur === o.v) + '">' + esc(o.t) + '<small>' + (cur === o.v ? tr('선택됨') : '') + '</small></button>';
+    });
+    h += '</div>';
+    if (cur !== 'off') h += '<button class="btn primary big" type="button" data-remind-ics="1">' + tr('캘린더에 넣기 (.ics)') + '</button>';
+    h += '<button class="btn ghost big" type="button" data-close="1">' + tr('닫기') + '</button>';
+    openSheet(h);
+  }
+
+  function addToCalendar() {
+    var A = analyze(state.snaps);
+    var next = A ? nextCheckAt(A) : 0;
+    if (!next) next = Date.now() + 7 * 86400000;
+    var d = new Date(next), u = new Date(next + 86400000);
+    function ymd(x) { return x.getFullYear() + pad2(x.getMonth() + 1) + pad2(x.getDate()); }
+    var title = tr('맞팔체크 — 새 인스타 파일 올려서 변화 확인');
+    var desc = tr('인스타에서 새 파일을 내보내 맞팔체크에 올리면 그사이 끊긴 사람을 알려 드려요.');
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//matchcheck//reminder//EN', 'BEGIN:VEVENT',
+      'UID:' + ymd(d) + '@matchcheck', 'DTSTAMP:' + ymd(d) + 'T000000Z',
+      'DTSTART;VALUE=DATE:' + ymd(d), 'DTEND;VALUE=DATE:' + ymd(u),
+      'SUMMARY:' + title, 'DESCRIPTION:' + desc,
+      'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    try {
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'matchcheck-reminder.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+      toast(tr('캘린더 파일을 만들었어요 — 열어서 추가하세요'));
+    } catch (e) { toast(tr('캘린더 파일을 만들지 못했어요')); }
+  }
+
+  function openAccountSheet() {
+    var h = '<h3>' + tr('계정 관리') + '</h3><p>' + tr('계정마다 기록과 보관한 계정을 따로 저장해요. 인스타 계정이나 브랜드별로 나눠 쓰세요.') + '</p><ul class="acctlist">';
+    state.accounts.forEach(function (a) {
+      h += '<li><div class="ainfo"><b>' + esc(a.name) + '</b>' +
+        (a.demo ? ' <span class="tag primary">' + tr('샘플') + '</span>' : '') +
+        (a.id === state.currentId ? ' <span class="tag">' + tr('사용 중') + '</span>' : '') +
+        '</div><div class="act">' +
+        '<button class="rbtn" type="button" data-acct-rename="' + esc(a.id) + '">' + tr('이름 변경') + '</button>' +
+        (state.accounts.length > 1 ? '<button class="rbtn" type="button" data-acct-del="' + esc(a.id) + '">' + tr('삭제') + '</button>' : '') +
+        '</div></li>';
+    });
+    h += '</ul><button class="btn primary big" type="button" data-add-acct="2">' + tr('+ 계정 추가') + '</button>' +
+      '<button class="btn ghost big" type="button" data-close="1">' + tr('닫기') + '</button>';
+    openSheet(h);
+  }
+
+  function openAddAccount() {
+    openSheet('<h3>' + tr('계정 추가') + '</h3><p>' + tr('계정마다 기록과 보관한 계정을 따로 저장해요. 인스타 계정 이름이나 용도를 적어 주세요.') + '</p>' +
+      '<input class="field" id="newAcctName" type="text" maxlength="24" placeholder="' + esc(tr('예: 내 인스타 계정')) + '" autocomplete="off">' +
+      '<div class="hint">' + tr('최대 24자 · 언제든 이름을 바꿀 수 있어요') + '</div>' +
+      '<div class="sheet-btns"><button class="btn primary big" id="btnAddOk" type="button">' + tr('계정 만들기') + '</button>' +
+      '<button class="btn ghost big" type="button" data-close="1">' + tr('취소') + '</button></div>');
+    var inp = $('newAcctName');
+    var okBtn = $('btnAddOk');
+    okBtn.addEventListener('click', function () {
+      var name = (inp.value || '').trim();
+      if (!name) { toast(tr('계정 이름을 적어 주세요')); try { inp.focus(); } catch (e) {} return; }
+      addAccount(name);
+    });
+    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); okBtn.click(); } });
+  }
+
+  function addAccount(name) {
+    var id = uid('acc_');
+    var acc = { id: id, name: name, createdAt: Date.now() };
+    state.accounts.push(acc);
+    if (!lsSet(K_ACCOUNTS, JSON.stringify(state.accounts))) { state.accounts.pop(); return; }
+    closeSheet();
+    switchAccount(id);
+  }
+
+  function openRenameAccount(id) {
+    var acc = accountById(id);
+    if (!acc) return;
+    openSheet('<h3>' + tr('계정 이름 변경') + '</h3>' +
+      '<input class="field" id="renAcctName" type="text" maxlength="24" value="' + esc(acc.name) + '" autocomplete="off">' +
+      '<div class="sheet-btns"><button class="btn primary big" id="btnRenameOk" type="button">' + tr('저장') + '</button>' +
+      '<button class="btn ghost big" type="button" data-close="1">' + tr('취소') + '</button></div>');
+    var inp = $('renAcctName');
+    var okBtn = $('btnRenameOk');
+    okBtn.addEventListener('click', function () {
+      var name = (inp.value || '').trim();
+      if (!name) { toast(tr('이름을 적어 주세요')); return; }
+      acc.name = name;
+      lsSet(K_ACCOUNTS, JSON.stringify(state.accounts));
+      closeSheet();
+      render();
+      toast(tr('계정 이름을 바꿨어요'));
+    });
+    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); okBtn.click(); } });
+  }
+
+  function askDeleteAccount(id) {
+    var acc = accountById(id);
+    if (!acc) return;
+    if (state.accounts.length <= 1) { toast(tr('계정이 하나뿐이라 지울 수 없어요')); return; }
+    var ids = jget(snapsKey(id), []);
+    var n = Array.isArray(ids) ? ids.length : 0;
+    confirmSheet(tr('계정 삭제'), tr('‘<b>{name}</b>’ 계정과 기록 {n}개, 보관한 계정 목록이 모두 지워져요. 되돌릴 수 없어요.', { name: esc(acc.name), n: n }), tr('삭제하기'), function () { deleteAccount(id); });
+  }
+
+  function deleteAccount(id) {
+    var ids = jget(snapsKey(id), []);
+    (Array.isArray(ids) ? ids : []).forEach(function (sid) { lsDel(snapKey(id, sid)); });
+    lsDel(snapsKey(id)); lsDel(excKey(id)); lsDel(copiedKey(id)); ssDel(stagedKey(id));
+    state.accounts = state.accounts.filter(function (a) { return a.id !== id; });
+    lsSet(K_ACCOUNTS, JSON.stringify(state.accounts));
+    if (state.currentId === id) {
+      switchAccount(state.accounts[0].id);
+    } else {
+      render();
+    }
+    toast(tr('계정을 삭제했어요'));
+  }
+
+  function askDeleteSnapshot(sid) {
+    var s = null;
+    state.snaps.forEach(function (x) { if (x.id === sid) s = x; });
+    if (!s) return;
+    confirmSheet(tr('기록 지우기'), tr('<b>{d}</b> 기록을 지울까요?<br>이 기록이 비교 기준이면 ‘끊긴 사람’ 결과가 달라져요.', { d: fmtDT(s.at) }), tr('지우기'), function () {
+      deleteSnapshot(sid);
+      if (state.snaps.length) openSnapSheet(); else closeSheet();
+      toast(tr('기록을 지웠어요'));
+    });
+  }
+
+  function deleteSnapshot(sid) {
+    var id = state.currentId;
+    lsDel(snapKey(id, sid));
+    var ids = jget(snapsKey(id), []);
+    ids = (Array.isArray(ids) ? ids : []).filter(function (x) { return x !== sid; });
+    lsSet(snapsKey(id), JSON.stringify(ids));
+    reloadCurrent();
+    state.limit = PAGE;
+    resetPeriod();
+    render();
+  }
+
+  function askClearSnaps() {
+    if (!state.snaps.length) return;
+    var id = state.currentId;
+    confirmSheet(tr('기록 모두 지우기'), tr('‘<b>{name}</b>’의 기록 {n}개를 모두 지울까요? 보관한 계정 목록은 그대로 남아요.', { name: esc(curAccount().name), n: state.snaps.length }), tr('모두 지우기'), function () {
+      state.snaps.forEach(function (s) { lsDel(snapKey(id, s.id)); });
+      lsSet(snapsKey(id), '[]');
+      reloadCurrent();
+      state.tab = 'nofollow'; state.limit = PAGE;
+      resetPeriod();
+      render();
+      closeSheet();
+      toast(tr('기록을 모두 지웠어요'));
+    });
+  }
+
+  /* =========================================================
+     Copy / export
+     ========================================================= */
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  /* Silent legacy copy attempt only — Pickle's mobile WebView blocks the async clipboard
+     API, so the real path is the selectable sheet that opens right after this. */
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e3) { ok = false; }
+      ta.remove();
+      return ok;
+    } catch (e2) { return false; }
+  }
+
+  /* Whole-text selection for a plain selectable block (div) — same idea as textarea.select()
+     in the copy sheet. No async clipboard API call here: the user long-presses the selected text. */
+  function selectBox(el) {
+    if (!el) return;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+
+  /* v1.1: `아이디` button → this sheet. Pickle's mini-app WebView does not follow
+     target=_blank links to Instagram, so the row no longer carries a dead profile link:
+     the handle and profile URL are shown selectable and copied in one tap. */
+  /* v1.2: in a normal browser / PWA / app we can offer the Instagram deep link.
+     Inside the Pickle mini-app WebView (framed or wv UA) links out are blocked,
+     so the copy sheet stays the only path there. */
+  function canDeepLink() {
+    try {
+      if (window.self !== window.top) return false;
+      var ua = navigator.userAgent || '';
+      if (/;\s*wv\)|Pickle|KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* v1.4: 안내 문구 — 정식 웹(PWA)·앱(canDeepLink true)에서는 ‘한 번에 열립니다’ 문장을 숨긴다 */
+  function profileNote(deepOk) {
+    var base = tr('미니앱 화면에서는 보안상 인스타 앱으로 바로 이동할 수 없어 복사해서 붙여 넣으면 됩니다.');
+    if (deepOk) return base;
+    return base + ' ' + tr('정식 웹(PWA)·앱에서는 한 번에 열립니다.');
+  }
+
+  function openProfileSheet(u) {
+    var url = 'https://www.instagram.com/' + encodeURIComponent(u) + '/';
+    var deep = 'instagram://user?username=' + encodeURIComponent(u);
+    var handle = u;
+    var deepOk = canDeepLink();
+    /* v1.4: 시트를 열기만 할 때는 복사도, 복사 표시도 하지 않는다.
+       복사 확정 시점은 ‘아이디 복사하기’ 클릭(또는 legacyCopy 성공)뿐이다.
+       순서는 총괄본부장 지시 그대로 — 아이디 선택(위) → 아이디 복사하기(아래). */
+    var hint = tr('아이디 복사하기를 누르면 바로 복사돼요. 안 되면 길게 눌러 복사하세요.');
+    var already = isCopiedUser(handle);
+    openSheet('<h3>' + tr('아이디 복사') + '</h3>' +
+      '<p class="copy-hint" id="profHint">' + esc(hint) + '</p>' +
+      '<div class="idbox" id="profAt" aria-label="' + esc(tr('인스타 아이디')) + '">' + esc(handle) + '</div>' +
+      '<div class="idsub">' + tr('프로필 주소') + '</div>' +
+      '<div class="idurl" id="profUrl" aria-label="' + esc(tr('프로필 주소')) + '">' + esc(url) + '</div>' +
+      '<div class="copybtns">' +
+      '<button class="btn ghost big" type="button" data-copy-all="prof">' + tr('아이디 선택') + '</button>' +
+      '<button class="btn primary big" type="button" data-copy-prof="' + esc(handle) + '">' + tr('아이디 복사하기') + '</button>' +
+      (deepOk ? '<a class="btn ghost big deeplink" id="profDeep" href="' + esc(deep) + '">' + tr('인스타에서 열기') + '</a>' : '') +
+      '<button class="btn ghost big" type="button" data-close="1">' + tr('돌아가기') + '</button>' +
+      '</div>' +
+      (already ? '<p class="idnote iduncopy" id="profCopied">' + esc(tr('복사 표시한 계정이에요')) + ' <button class="linkbtn" type="button" data-uncopy="' + esc(handle) + '">' + tr('복사 표시 해제') + '</button></p>' : '') +
+      '<p class="idnote">' + esc(profileNote(deepOk)) + '</p>' +
+      '<p class="idopen">' + tr('브라우저에서 직접 열기: ') + '<a href="' + esc(url) + '" rel="noopener">instagram.com/' + esc(u) + '</a></p>');
+  }
+
+  function openCopySheet(kind, label, count, text, copied) {
+    var title = kind === 'csv' ? tr('엑셀용으로 저장') : tr('목록 복사');
+    var hint = copied
+      ? tr('복사됐어요! 안 되면 아래 글을 길게 눌러 복사하세요.')
+      : tr('아래 글을 길게 눌러 복사하세요.');
+    openSheet('<h3>' + title + ' <small>' + esc(label) + ' · ' + esc(tr('{n}명', { n: count })) + '</small></h3>' +
+      '<p class="copy-hint">' + hint + '</p>' +
+      '<textarea class="copysheet" id="copyText" readonly spellcheck="false" autocapitalize="off" aria-label="' + esc(tr('복사할 목록')) + '">' + esc(text) + '</textarea>' +
+      '<div class="copybtns">' +
+      '<button class="btn primary big" type="button" data-copy-all="1">' + tr('전체 선택') + '</button>' +
+      '<button class="btn ghost big" type="button" data-close="1">' + tr('닫기') + '</button>' +
+      '</div>');
+  }
+
+  function copyCurrent(kind) {
+    var A = analyze(state.snaps);
+    if (!A) return;
+    var rows = rowsForTab(A, state.tab);
+    if (!rows.length) { toast(tr('복사할 계정이 없어요')); return; }
+    var tabDef = null;
+    TAB_DEFS.forEach(function (t) { if (t.id === state.tab) tabDef = t; });
+    var label = tabDef ? tabLabel(tabDef) : '';
+    /* v1.3: 기간 필터가 켜져 있으면 복사 시트·머리말·CSV에도 필터 이름을 붙인다 */
+    if (state.tab === 'nofollow' && state.periodFilter !== 'all') label += ' · ' + tr(periodDef(state.periodFilter).label);
+    var snapLabel = fmtDT(A.latest.at);
+    var text;
+    if (kind === 'csv') {
+      var lines = [tr('username,목록,태그,프로필')];
+      rows.forEach(function (r) {
+        lines.push([r.u, label, tagText(r.tag || ''), 'https://www.instagram.com/' + r.u + '/'].map(csvCell).join(','));
+      });
+      text = lines.join('\r\n');
+    } else {
+      text = tr('[맞팔체크] {label} · {date} 기준 ({n}명)', { label: label, date: snapLabel, n: rows.length }) + '\n' + rows.map(function (r) { return r.u; }).join('\n');
+    }
+    var ok = legacyCopy(text);
+    openCopySheet(kind, label, rows.length, text, ok);
+  }
+
+  /* =========================================================
+     Events
+     ========================================================= */
+
+  function pickFiles(mode) {
+    var inp = $('fileInput');
+    if (mode === 'zip') inp.accept = '.zip,application/zip,application/x-zip-compressed';
+    else if (mode === 'json') inp.accept = '.json,application/json';
+    else inp.accept = '.zip,.json,application/zip,application/json';
+    inp.multiple = true;
+    inp.click();
+  }
+
+  function pickKpi(id) {
+    if (state.tab !== id) { state.tab = id; resetPeriod(); }
+    state.limit = PAGE;
+    render();
+    var panel = $('resultPanel');
+    if (panel && !panel.hidden && panel.scrollIntoView) {
+      setTimeout(function () {
+        try { panel.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }); } catch (e) { panel.scrollIntoView(); }
+      }, 40);
+    }
+  }
+
+  function onSnapPanelClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var k = t.closest('[data-kpi]');
+    if (k) { pickKpi(k.getAttribute('data-kpi')); return; }
+    var btn = t.closest('button');
+    if (!btn) return;
+    if (btn.id === 'btnPick' || btn.id === 'stepUpload') { pickFiles('any'); return; }
+    if (btn.id === 'stepFile') { openGuide(); return; }
+    if (btn.id === 'btnDemo') { loadDemo(); return; }
+    if (btn.id === 'btnRecords') { openSnapSheet(); return; }
+    if (btn.getAttribute('data-remind') === '1') { openRemindSheet(); return; }
+    if (btn.getAttribute('data-stage-cancel') === '1') { cancelStage(); return; }
+  }
+
+  function cancelStage() {
+    state.staged = null;
+    ssDel(stagedKey(state.currentId));
+    render();
+    toast(tr('올리던 파일을 취소했어요'));
+  }
+
+  function onModalClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.id === 'modal') { closeSheet(); return; }
+    if (t.closest('[data-close]')) { closeSheet(); return; }
+    var sl = t.closest('[data-set-locale]');
+    if (sl) { setLang(sl.getAttribute('data-set-locale')); return; }
+    if (t.closest('[data-ad-toggle]')) {
+      var nowOff = lsGet(K_AD_OPTOUT) === '1';
+      if (nowOff) lsDel(K_AD_OPTOUT); else lsSet(K_AD_OPTOUT, '1');
+      ADS_ENABLED = computeAdsEnabled();
+      if (!ADS_ENABLED) removeAllAdNodes();
+      render();
+      openSettingsSheet();
+      toast(nowOff ? tr('광고를 다시 켰어요') : tr('광고를 껐어요'));
+      return;
+    }
+    var rs = t.closest('[data-remind-set]');
+    if (rs) {
+      lsSet(K_REMIND, rs.getAttribute('data-remind-set'));
+      render();
+      openRemindSheet();
+      return;
+    }
+    if (t.closest('[data-remind-ics]')) { addToCalendar(); return; }
+    if (t.closest('[data-uncopy]')) {
+      /* v1.4 선택 기능: 복사 표시 해제 토글 — 잘못 표시한 행을 시트 안에서 바로 되돌린다 */
+      var uh = t.closest('[data-uncopy]').getAttribute('data-uncopy');
+      if (uncopy(uh)) { refreshResults(); openProfileSheet(uh); toast(tr('복사 표시를 해제했어요')); }
+      return;
+    }
+    if (t.closest('[data-copy-prof]')) {
+      var ph = t.closest('[data-copy-prof]').getAttribute('data-copy-prof');
+      var okProf = legacyCopy(ph);
+      selectBox($('profAt'));
+      /* v1.4: 복사 확정 시점 — 이 클릭(또는 legacyCopy 성공)에서만 복사 표시를 남긴다 */
+      var newlyCopied = markCopied(ph);
+      var hintEl = $('profHint');
+      if (hintEl) hintEl.textContent = okProf ? tr('복사됐어요! 안 되면 아래 아이디를 길게 눌러 복사하세요.') : tr('아이디를 선택했어요 — 길게 눌러 복사하세요');
+      toast(okProf ? tr('아이디를 복사했어요!') : tr('아이디를 선택했어요 — 길게 눌러 복사하세요'));
+      if (newlyCopied) refreshResults();
+      return;
+    }
+    if (t.closest('[data-copy-all]')) {
+      var which = t.closest('[data-copy-all]').getAttribute('data-copy-all');
+      if (which === 'prof') {
+        selectBox($('profAt'));
+        toast(tr('아이디를 선택했어요 — 길게 눌러 복사하세요'));
+        return;
+      }
+      var ta = $('copyText');
+      if (ta) {
+        try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e2) {}
+      }
+      toast(tr('전체 선택했어요 — 길게 눌러 복사하세요'));
+      return;
+    }
+    var gs = t.closest('[data-gstep]');
+    if (gs) { onGStepClick(gs); return; }
+    if (t.closest('[data-guide-reset]')) { resetGuideChecks(); return; }
+    if (t.closest('[data-guide-upload]')) { closeSheet(); pickFiles('any'); return; }
+    var d = t.closest('[data-snap-del]');
+    if (d) { askDeleteSnapshot(d.getAttribute('data-snap-del')); return; }
+    if (t.closest('[data-snap-clear]')) { askClearSnaps(); return; }
+    var ad = t.closest('[data-acct-del]');
+    if (ad) { askDeleteAccount(ad.getAttribute('data-acct-del')); return; }
+    var ar = t.closest('[data-acct-rename]');
+    if (ar) { openRenameAccount(ar.getAttribute('data-acct-rename')); return; }
+    if (t.closest('[data-add-acct]')) { openAddAccount(); return; }
+  }
+
+  function bindEvents() {
+    $('btnLang').addEventListener('click', function () { setLang(LANG === 'ko' ? 'en' : 'ko'); });
+    $('sortSel').addEventListener('change', function (e) {
+      state.sort = e.target.value || 'recent';
+      state.limit = PAGE;
+      renderResults(analyze(state.snaps));
+    });
+    $('acctRow').addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.getAttribute('data-add-acct')) { openAddAccount(); return; }
+      var id = b.getAttribute('data-acct');
+      if (id && id !== state.currentId) switchAccount(id);
+    });
+    $('btnAcctManage').addEventListener('click', openAccountSheet);
+    $('btnDemoFoot').addEventListener('click', loadDemo);
+    $('btnTips').addEventListener('click', openTipsSheet);
+    $('btnSettings').addEventListener('click', openSettingsSheet);
+
+    var sp = $('snapPanel');
+    sp.addEventListener('click', onSnapPanelClick);
+    sp.addEventListener('dragover', function (e) { e.preventDefault(); sp.classList.add('dragging'); });
+    sp.addEventListener('dragleave', function (e) { if (!sp.contains(e.relatedTarget)) sp.classList.remove('dragging'); });
+    sp.addEventListener('drop', function (e) {
+      e.preventDefault();
+      sp.classList.remove('dragging');
+      var files = Array.prototype.slice.call(e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files : []);
+      if (files.length) processFiles(files);
+    });
+
+    $('fileInput').addEventListener('change', function (e) {
+      var files = Array.prototype.slice.call(e.target.files || []);
+      e.target.value = '';
+      if (files.length) processFiles(files);
+    });
+
+    $('tabs').addEventListener('click', function (e) {
+      var b = e.target.closest('.tab');
+      if (!b) return;
+      var next = b.getAttribute('data-tab');
+      if (!next || next === state.tab) return;
+      state.tab = next;
+      if (next !== 'nofollow') resetPeriod();
+      state.limit = PAGE;
+      renderResults(analyze(state.snaps));
+      var act = $('tabs').querySelector('.tab.active');
+      if (act && act.scrollIntoView) { try { act.scrollIntoView({ inline: 'center', block: 'nearest', behavior: scrollBehavior() }); } catch (err) {} }
+    });
+
+    /* v1.4: 검색은 90ms 묽힌 뒤 한 번만 그린다(키 입력마다 전체 목록을 다시 그리지 않음) */
+    $('searchInput').addEventListener('input', function (e) {
+      var v = e.target.value || '';
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        if (state.search === v) return;
+        state.search = v;
+        state.limit = PAGE;
+        renderResults(analyze(state.snaps));
+      }, 90);
+    });
+
+    $('list').addEventListener('click', function (e) {
+      if (e.target.closest('[data-period-reset]')) {
+        setPeriod('all');
+        return;
+      }
+      var more = e.target.closest('#btnMore');
+      if (more) { state.limit += PAGE; renderResults(analyze(state.snaps)); return; }
+      var b = e.target.closest('button[data-act]');
+      if (!b) return;
+      var u = b.getAttribute('data-u');
+      var act = b.getAttribute('data-act');
+      if (act === 'profile') { openProfileSheet(u); return; }
+      if (act === 'exclude') { setExc(u, true); toast(tr('{u} — 보관했어요 · ‘보관’ 탭에서 다시 볼 수 있어요', { u: u })); }
+      else if (act === 'restore') { setExc(u, false); toast(tr('{u} — 목록으로 되돌렸어요', { u: u })); }
+      else return;
+      render();
+    });
+
+    $('btnCopyCsv').addEventListener('click', function () { copyCurrent('csv'); });
+    $('btnCopyTxt').addEventListener('click', function () { copyCurrent('txt'); });
+
+    /* v1.3: quiet reset of copied marks (list-level control, outside #list) */
+    $('resultPanel').addEventListener('click', function (e) {
+      var cr = e.target && e.target.closest ? e.target.closest('[data-copied-reset]') : null;
+      if (cr) resetCopied();
+    });
+
+    /* v1.3: 기간 필터 칩 (맞팔 안 함 탭 전용) */
+    $('periodBar').addEventListener('click', function (e) {
+      var c = e.target.closest('.pchip');
+      if (!c) return;
+      setPeriod(c.getAttribute('data-period'));
+    });
+
+    $('modal').addEventListener('click', onModalClick);
+    /* v1.4: 되돌리기(Undo) 토스트 버튼 */
+    $('toast').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('#toastAct') : null;
+      if (!b) return;
+      var fn = toastActFn;
+      toastActFn = null;
+      clearTimeout(toastTimer);
+      var t = $('toast');
+      t.classList.remove('show', 'has-act');
+      t.textContent = '';
+      if (fn) fn();
+    });
+    document.addEventListener('click', function (e) {
+      var adD = e.target && e.target.closest ? e.target.closest('[data-ad-dismiss]') : null;
+      if (!adD) return;
+      var sid = adD.getAttribute('data-ad-dismiss');
+      var inTips = !!adD.closest('#tipsSheet');
+      dismissAdSlot(sid);
+      if (inTips) openTipsSheet();
+    });
+    document.addEventListener('keydown', function (e) {
+      var m = $('modal');
+      if (!m || m.hidden) return;
+      if (e.key === 'Escape') { closeSheet(); return; }
+      /* v1.4: 포커스 트랩 — Tab이 모달 밖으로 새지 않는다 */
+      if (e.key === 'Tab') {
+        var sheet = m.firstElementChild;
+        if (!sheet) return;
+        var f = sheetFocusables(sheet);
+        if (!f.length) { e.preventDefault(); try { sheet.focus(); } catch (err) {} return; }
+        var first = f[0], last = f[f.length - 1];
+        var active = document.activeElement;
+        var inside = !!(active && sheet.contains(active));
+        if (e.shiftKey) {
+          if (!inside || active === first || active === sheet) { e.preventDefault(); try { last.focus(); } catch (err2) {} }
+        } else if (!inside || active === last) {
+          e.preventDefault();
+          try { first.focus(); } catch (err3) {}
+        }
+      }
+    });
+  }
+
+  function init() {
+    var loc = resolveLocale();
+    LOCALE = loc.lang;
+    LANG = uiLangFor(LOCALE);
+    ADS_ENABLED = computeAdsEnabled();
+    applyStaticI18n();
+    bindEvents();
+    loadAccounts();
+  }
+
+  /* test hooks (harmless in the app) */
+  window.__mc = {
+    state: state,
+    analyze: function () { return analyze(state.snaps); },
+    readZipEntries: readZipEntries,
+    readZipLists: readZipLists,
+    extractUsers: extractUsers,
+    safeParse: safeParse,
+    inflateRawJS: inflateRawJS,
+    buildDemo: buildDemo,
+    processFiles: processFiles,
+    loadDemo: loadDemo,
+    tr: function (s) { return tr(s); },
+    EN: EN,
+    lang: function () { return LANG; },
+    locale: function () { return LOCALE; },
+    setLang: setLang,
+    /* v1.3 helpers (tests + debugging) */
+    elapsedDays: elapsedDays,
+    periodCounts: function () { var A = analyze(state.snaps); return A ? periodCounts(A) : null; },
+    setPeriod: setPeriod,
+    canDeepLink: canDeepLink,
+    copiedList: function () { return Array.from(state.copied); },
+    resetCopied: resetCopied,
+    /* v1.4 helpers (tests + debugging) */
+    markCopied: markCopied,
+    uncopy: uncopy,
+    firstCopiedUser: firstCopiedUser,
+    copiedStats: function () { var A = analyze(state.snaps); return A ? copiedStats(A) : null; },
+    prefersReducedMotion: prefersReducedMotion,
+    scrollBehavior: scrollBehavior,
+    PAGE: PAGE,
+    ad: {
+      config: AD_CONFIG,
+      channel: function () { return CHANNEL; },
+      enabled: function () { return ADS_ENABLED; },
+      locale: adLocale,
+      withSubId: withSubId,
+      itemHref: adItemHref,
+      fill: adFill,
+      mountAll: function () {
+        mountBottomSlim();
+        var A = analyze(state.snaps);
+        if (A) mountResultBottomCard(A);
+      },
+      removeAll: removeAllAdNodes,
+      setChannel: function (c) { CHANNEL = (c === 'pickle' || c === 'play' || c === 'web') ? c : 'web'; ADS_ENABLED = computeAdsEnabled(); },
+      recompute: function () { ADS_ENABLED = computeAdsEnabled(); return ADS_ENABLED; }
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>
+/* PWA Service Worker 등록 (배포 사본에만 주입) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

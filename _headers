@@ -1,0 +1,14 @@
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=3600
+/index.html
+  Cache-Control: no-cache
+/privacy-policy-ko.html
+  Cache-Control: public, max-age=3600
+/privacy-policy-en.html
+  Cache-Control: public, max-age=3600
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Cache-Control: no-cache

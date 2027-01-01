@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "맞팔체크",
+  "short_name": "맞팔체크",
+  "description": "로그인 없이 인스타 공식 내보내기 파일로 맞팔 안 한 사람·끊긴 사람·새 팔로워를 내 폰 안에서만 확인하는 트래커",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#6C44D9",
+  "background_color": "#F5F2FF",
+  "categories": ["utilities", "social"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
